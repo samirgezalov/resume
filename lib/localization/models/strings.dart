@@ -1,0 +1,154 @@
+part of '../localization.dart';
+
+
+/// Diagnostic not neccesary for this file
+// ignore_for_file: public_member_api_docs
+
+enum Strings {
+  about('About'),
+  aboutMe('About Me'),
+  achievements('Achievements'),
+  additional('Additional Information'),
+  address('Address'),
+  age('Age'),
+  awards('Awards'),
+  basic('Basic'),
+  bachelor('Bachelor\'s Degree'),
+  birthDate('Birth Date'),
+  careerObjective('Career Objective'),
+  cell('Cell'),
+  certificate('Certificate'),
+  certificates('Certificates'),
+  company('Company'),
+  content('Content'),
+  contact('Contact'),
+  customSection('Custom Section'),
+  databases('Databases'),
+  date('Date'),
+  degree('Degree'),
+  description('Description'),
+  duration('Duration'),
+  education('Education'),
+  educationLevel('Education Level'),
+  email('Email'),
+  errorSave('Error saving'),
+  experience('Experience'),
+  fluency('Fluency'),
+  fluent('Fluent'),
+  frameworks('Frameworks'),
+  fullStack('Full Stack'),
+  gender('Gender'),
+  github('GitHub'),
+  highSchool('High School'),
+  hobbies('Hobbies'),
+  honors('Honors'),
+  icon('Icon'),
+  interests('Interests'),
+  intermediate('Intermediate'),
+  item('Item'),
+  items('Items'),
+  jobTitle('Job Title'),
+  languages('Languages'),
+  language('Language'),
+  languageName('English'),
+  linkedin('LinkedIn'),
+  location('Location'),
+  major('Major'),
+  marital('Marital Status'),
+  maritalStatus('Marital Status'),
+  master('Master\'s Degree'),
+  methodologies('Methodologies'),
+  name('Name'),
+  native('Native'),
+  nationality('Nationality'),
+  operatingSystems('Operating Systems'),
+  personal('Personal Information'),
+  phd('PhD'),
+  phone('Phone'),
+  portfolio('Portfolio'),
+  position('Position'),
+  present('Present'),
+  professionalSummary('Professional Summary'),
+  profile('Profile'),
+  project('Project'),
+  projects('Projects'),
+  publications('Publications'),
+  qualifications('Qualifications'),
+  references('References'),
+  resume('Resume'),
+  responsibilities('Responsibilities'),
+  section('Section'),
+  sections('Sections'),
+  single('Single'),
+  skills('Skills'),
+  softSkills('Soft Skills'),
+  technicalSkills('Technical Skills'),
+  tools('Tools'),
+  title('Title'),
+  university('University'),
+  website('Website'),
+  workExperience('Work Experience'),
+  fullName('Full Name'),
+  myName('Samir Gezalov'),
+  myPosition('Senior Flutter Developer'),
+  myLocation('Baku, Azerbaijan');
+
+
+  const Strings(this._def);
+  static List<ExperienceRecord> get experienceRecords => _LocalizationStateNotifier()._experience;
+  final String _def;
+  static Map<Strings, String> _cache = {};
+
+  static bool _isDefault = true;
+  static String? Function(Strings, {num? count})? _translator;
+
+  // _load теперь async — поддерживает подгрузку с сервера
+  static Future<void> _load({
+    String? Function(Strings, {num? count})? translator,
+    Future<Map<Strings, String>?> Function()? loader,
+  }) async {
+    _translator = translator;
+    _cache = {};
+
+    if (loader != null) {
+      _cache = await loader() ?? {};
+    }
+
+    _isDefault = translator == null && loader == null;
+  }
+
+  /// Strings.welcome()
+  /// Strings.apples(count: 3)
+  /// Strings.welcome(params: {'name': 'Samir'})
+  String call({num? count, Map<String, String>? params}) {
+    String? translated;
+
+    try {
+      // 1. Кеш (серверные/JSON языки)
+      // 2. Switch (хардкод языки — exhaustive check компилятора)
+      // 3. Дефолт — приложение никогда не сломается
+      translated = _cache[this] ?? _translator?.call(this, count: count);
+    } catch (e) {
+      // Logger.error('⚠️ [Localization Error]: Exception for key "$name": $e');
+    }
+
+    if (translated == null && !_isDefault) {
+      // Logger.error(
+      //   '⚠️ [Localization Error]: Key "$name" not found for "${languageName.call() ?? 'unknown'}"',
+      // );
+      // Logger.info('📝 Falling back to default: "$_def"');
+    }
+
+    var text = translated ?? _def;
+
+    if (count != null) {
+      text = text.replaceAll('{count}', count.toString());
+    }
+
+    params?.forEach((key, value) {
+      text = text.replaceAll('{$key}', value);
+    });
+
+    return text;
+  }
+}
