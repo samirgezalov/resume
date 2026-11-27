@@ -25,7 +25,7 @@ enum _LanguagesEnum {
   /// English language (default)
   /// Code: 'en'
   /// Native name: 'English'
-  english('en', 'English', _translateToEn, null),
+  english('en', 'English', null, null),
 
   /// Russian language
   /// Code: 'ru'

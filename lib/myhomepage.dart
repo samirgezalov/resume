@@ -1,21 +1,22 @@
 import 'dart:io';
 
 import 'package:adaptive_theme/adaptive_theme.dart';
-import 'package:fab_circular_menu/fab_circular_menu.dart';
+import 'package:fab_circular_menu_plus/fab_circular_menu_plus.dart';
 import 'package:file_saver/file_saver.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-import 'package:resume/data.dart';
-import 'package:resume/generated/l10n.dart';
 import 'package:resume/mainframe.dart';
 import 'package:resume/secondaryframe.dart';
 import 'package:resume/theme/materialvscupertino.dart';
 import 'package:screenshot/screenshot.dart';
 
+import 'data.dart';
+import 'localization/localization.dart';
+
 class MyHomePage extends StatefulWidget {
-  MyHomePage({Key key}) : super(key: key);
+  MyHomePage({Key? key}) : super(key: key);
 
   // This widget is the home page of your application. It is stateful, meaning
   // that it has a State object (defined below) that contains fields that affect
@@ -31,10 +32,16 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, LanguagesMixin {
   ScreenshotController screenshotController = ScreenshotController();
   var safeArea;
   var _animationController;
+
+  @override
+  void initState() {
+    super.initState();
+    ensureLanguageInitialized(null);
+  }
 
   @override
   void dispose() {
@@ -45,8 +52,6 @@ class _MyHomePageState extends State<MyHomePage>
 
   @override
   Widget build(BuildContext context) {
-    var provider = Provider.of<DataProvider>(context);
-    provider.dataPopulate(context);
     _animationController ??=
         AnimationController(vsync: this, duration: Duration(seconds: 3))
           ..repeat();
@@ -65,7 +70,7 @@ class _MyHomePageState extends State<MyHomePage>
               child: Padding(
                 padding: const EdgeInsets.all(3.0),
                 child: AdaptiveText(
-                  "updated 09.05.23",
+                  Strings.updated(params: {'date': '09.05.23'}),
                   textScaleFactor: 0.67,
                 ),
               ),
@@ -73,14 +78,14 @@ class _MyHomePageState extends State<MyHomePage>
             // Here we take the value from the MyHomePage object that was created by
             // the App.build method, and use it to set our appbar title.
             title: Text(
-              '${S.of(context).resume}: ${S.of(context).name}',
+              '${Strings.resume()}: ${Strings.contactData.myName}',
             ),
           ),
           body: SingleChildScrollView(
             child: Screenshot(
               controller: screenshotController,
               child: Container(
-                color: Theme.of(context).backgroundColor,
+                color: Theme.of(context).scaffoldBackgroundColor,
                 child: Center(
                   // Center is a layout widget. It takes a single child and positions it
                   // in the middle of the parent.
@@ -95,9 +100,22 @@ class _MyHomePageState extends State<MyHomePage>
               ),
             ),
           ),
-          floatingActionButton: FabCircularMenu(children: <Widget>[
+          floatingActionButton: FabCircularMenuPlus(
+        fabOpenIcon: Icon(Icons.menu, color: Colors.white),
+        fabCloseIcon: Icon(Icons.close, color: Colors.white),
+        fabColor: Theme.of(context).primaryColor,
+        ringColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
+        children: <Widget>[
             Tooltip(
-              message: "Change Apperance",
+              message: 'Change Language',
+              child: IconButton(
+                  icon: Icon(Icons.language),
+                  onPressed: () {
+                    _showLanguageDialog(context);
+                  }),
+            ),
+            Tooltip(
+              message: Strings.changeAppearance(),
               child: IconButton(
                   icon: Icon(Icons.style),
                   onPressed: () {
@@ -105,7 +123,7 @@ class _MyHomePageState extends State<MyHomePage>
                   }),
             ),
             Tooltip(
-              message: "Expand or Collapse all",
+              message: Strings.expandCollapseAll(),
               child: IconButton(
                   icon: Icon(Provider.of<DataProvider>(context).isExpanded
                       ? Icons.expand_more_rounded
@@ -119,7 +137,7 @@ class _MyHomePageState extends State<MyHomePage>
               // child: AnimatedSwitcher(child:),
             ),
             Tooltip(
-              message: "Save As Image",
+              message: Strings.saveAsImage(),
               child: IconButton(
                 icon: RotationTransition(
                     turns: _animationController,
@@ -154,16 +172,58 @@ class _MyHomePageState extends State<MyHomePage>
     );
     return safeArea;
   }
+
+  void _showLanguageDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Change Language'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                title: Text('English'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  _setLanguage('en');
+                },
+              ),
+              ListTile(
+                title: Text('Русский'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  _setLanguage('ru');
+                },
+              ),
+              ListTile(
+                title: Text('Azərbaycan'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  _setLanguage('az');
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _setLanguage(String languageCode) async {
+    await setRuntimeUILanguage(langCode: languageCode);
+    setState(() {});
+  }
 }
 
 Future<dynamic> ShowCapturedWidget(
-    BuildContext context, Uint8List capturedImage) {
+    BuildContext context, Uint8List? capturedImage) {
   return showDialog(
     useSafeArea: false,
     context: context,
     builder: (context) => Scaffold(
       appBar: AppBar(
-        title: Text("Save CV"),
+        title: Text(Strings.saveCV()),
       ),
       body: SingleChildScrollView(
         child: Center(
@@ -180,22 +240,23 @@ Future<dynamic> ShowCapturedWidget(
   );
 }
 
-_saved(BuildContext context, Uint8List image) async {
+
+_saved(BuildContext context, Uint8List? image) async {
   if (!kIsWeb) {
     if (Platform.isIOS || Platform.isAndroid) {
       bool status = await Permission.storage.isGranted;
 
       if (!status) await Permission.storage.request();
-      final result = await FileSaver.instance
-          .saveAs("CV_SamirGozalov", image, "png", MimeType.PNG);
+
     }
-  } else
-    final result = await FileSaver.instance
-        .saveFile("CV_SamirGozalov", image, "png", mimeType: MimeType.PNG);
-  // if(MediaQuery.of(context).)
+  }       await FileSaver.instance.saveFile(
+      name: '${Strings.resume} ${Strings.contactData.myName}'.replaceAll(RegExp(r'\s+'), ''),
+      bytes: image!,
+      fileExtension: "png",
+      mimeType: MimeType.png);
   ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(
-      content: Text('File was saved'),
+    SnackBar(
+      content: Text(Strings.fileSaved()),
     ),
   );
 }

@@ -14,6 +14,10 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
 
   /// Текущий выбранный язык
   String? _selectedLanguage;
+
+  /// Текущие контактные данные
+  ContactRecord _contactData = _contactDataEn;
+
   List<ExperienceRecord>  _experience = _experienceEn;
 
   /// Загрузка и инициализация переводов
@@ -43,15 +47,19 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
       switch (code) {
         case 'en':
           _experience = _experienceEn;
+          _contactData = _contactDataEn;
           break;
         case 'ru':
           _experience = _experienceRU;
+          _contactData = _contactDataRU;
           break;
         case 'az':
           _experience = _experienceAZ;
+          _contactData = _contactDataAZ;
           break;
         default:
           _experience = _experienceEn;
+          _contactData = _contactDataEn;
           break;
       }
       
@@ -66,6 +74,11 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
 
       // Уведомляем слушателей о смене языка
       value = ++_changeCounter;
+      
+      // Обновляем данные в DataProvider при смене языка
+      if (DataProvider.instance.isInitialized) {
+        DataProvider.instance.refreshData();
+      }
     } on Exception catch (e) {
       // Logger.error('Error setting language:', error: e);
       await _loadFallback();
@@ -99,4 +112,10 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
       // Logger.error('Critical error loading fallback:', error: e);
     }
   }
+
+  /// Геттер для выбранного языка
+  String? get selectedLanguage => _selectedLanguage;
+
+  /// Геттер для контактных данных
+  ContactRecord get contactData => _contactData;
 }

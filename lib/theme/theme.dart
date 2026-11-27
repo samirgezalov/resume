@@ -1,13 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:resume/theme/app_colors.dart';
 
 ThemeData lightThemeDefault = originalThemeL;
 
 ThemeData darkThemeDefault = originalThemeD;
 
-ThemeData originalThemeL =
-    ThemeData.light().copyWith(backgroundColor: Colors.white);
-ThemeData originalThemeD =
-    ThemeData.dark().copyWith(backgroundColor: Colors.black12);
+ThemeData originalThemeL = ThemeData.light().copyWith(
+    scaffoldBackgroundColor: AppColors.lightBackground,
+    cardColor: AppColors.lightCard,
+    colorScheme: ColorScheme.light(
+      surface: AppColors.lightSurface,
+      primary: AppColors.lightPrimary,
+      onSurface: AppColors.lightOnSurface,
+    ));
+
+ThemeData originalThemeD = ThemeData.dark().copyWith(
+    scaffoldBackgroundColor: AppColors.darkBackground,
+    cardColor: AppColors.darkCard,
+    colorScheme: ColorScheme.dark(
+      surface: AppColors.darkSurface,
+      primary: AppColors.darkPrimary,
+      onSurface: AppColors.darkOnSurface,
+    ));
 
 // CustomTheme currentTheme = CustomTheme();
 //

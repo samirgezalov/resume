@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:resume/localization/models/experience_record.dart';
 
-part 'data/az_experience.dart';
-part 'data/en_experience.dart';
-part 'data/ru_experience.dart';
+import '../data.dart';
+
+part 'data/az_records.dart';
+part 'data/en_records.dart';
+part 'data/ru_records.dart';
 part 'data/az.dart';
-part 'data/en.dart';
 part 'data/ru.dart';
 part 'models/contact_record.dart';
 part 'models/strings.dart';
@@ -37,5 +37,6 @@ mixin LanguagesMixin
 
   /// Выбранный язык
   String? get selectedLanguage => _LocalizationStateNotifier()._selectedLanguage;
+
 }
 

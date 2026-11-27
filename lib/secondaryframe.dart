@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:resume/data.dart';
-import 'package:resume/mainframe.dart';
-import 'package:resume/wrappers/my_ep_wrapper.dart';
 
 class SecondaryFrame extends StatefulWidget {
-  SecondaryFrame({Key key}) : super(key: key);
+  SecondaryFrame({Key? key}) : super(key: key);
 
   @override
   _SecondaryFrameState createState() => _SecondaryFrameState();
@@ -17,10 +15,42 @@ class _SecondaryFrameState extends State<SecondaryFrame> {
     super.initState();
   }
 
+  ExpansionPanel myExpansionPanel(BuildContext context, InformationParagraph data) {
+    return ExpansionPanel(
+      canTapOnHeader: true,
+      headerBuilder: (context, isOpen) {
+        return rowIconAndData(context, data.image, data.information);
+      },
+      body: Align(
+          alignment: Alignment.topLeft,
+          child: Padding(padding: EdgeInsets.all(8), child: data.data)),
+      isExpanded: data.isOpen,
+    );
+  }
+
+  Widget rowIconAndData(BuildContext context, Widget image, Widget data) {
+    var device = MediaQuery.of(context);
+    return Card(
+        child: Row(
+      children: [
+        SizedBox(
+          width: device.size.width / 10,
+          height: device.size.height / 20,
+          child: image,
+        ),
+        SizedBox(
+          width: device.size.width / 30,
+        ),
+        data
+      ],
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Consumer<DataProvider>(builder: (context, itemRef, c) {
-      return Container(
+    var itemRef = Provider.of<DataProvider>(context);
+    itemRef.initializeItems();
+    return Container(
         child: Column(
           children: [
             ExpansionPanelList(
@@ -48,7 +78,6 @@ class _SecondaryFrameState extends State<SecondaryFrame> {
           ],
         ),
       );
-    });
   }
 
   List<ExpansionPanel> getChildren(
@@ -58,9 +87,7 @@ class _SecondaryFrameState extends State<SecondaryFrame> {
       var e = items[i];
       if (e.isLeveled) {
         ExpansionPanelList ep = ExpansionPanelList(
-          children: e.list
-              .map((lowerItem) => myExpansionPanel(context, lowerItem))
-              .toList(),
+          children: e.list?.map((lowerItem) => myExpansionPanel(context, lowerItem)).toList() ?? [],
           expansionCallback: (item, onEvent) {
             // setState(() {
             // e.list[item].isOpen = !e.list[item].isOpen;
@@ -89,12 +116,10 @@ class _SecondaryFrameState extends State<SecondaryFrame> {
     return items.map((e) {
       if (e.isLeveled) {
         ExpansionPanelList ep = ExpansionPanelList(
-          children: e.list
-              .map((lowerItem) => myExpansionPanel(context, lowerItem))
-              .toList(),
+          children: e.list?.map((lowerItem) => myExpansionPanel(context, lowerItem)).toList() ?? [],
           expansionCallback: (item, onEvent) {
             // setState(() {
-            e.list[item].isOpen = !e.list[item].isOpen;
+            e.list?[item].isOpen = !(e.list?[item].isOpen ?? false);
             // });
           },
         );

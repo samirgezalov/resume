@@ -1,0 +1,87 @@
+{
+    "profile": {
+        "name": "Самир Гёзалов",
+        "position": "Flutter / Dart Разработчик • Senior",
+        "contact": {
+            "cell": "+7 (969) 737-31-13 | +994 70 272 13 13",
+            "email": "samirgozalov@outlook.com",
+            "location": "Баку, Азербайджан"
+        },
+        "personal": {
+            "born": "20.09.1985",
+            "marital": "Холост",
+            "degree": "Бакалавр (Бурение нефтяных и газовых скважин)",
+            "education": "Азербайджанская Государственная Нефтяная Академия (АГНА) 2002-2006"
+        }
+    },
+    "sections": [
+        {
+            "id": "about",
+            "title": "Обо мне",
+            "icon": "assets/icons/personalassesment.png",
+            "content": "Вежливый, пунктуальный и дружелюбный разработчик с вниманием к деталям. Уважаю свое и чужое время, умею работать как в команде, так и самостоятельно. Готов к удаленной работе."
+        },
+        {
+            "id": "skills",
+            "title": "Ключевые навыки",
+            "icon": "assets/icons/skills.png",
+            "content": "- **Flutter & Dart**: Кроссплатформенная разработка (iOS/Android).\n- **Архитектура**: Clean Architecture, SOLID, MVVM, MWWM, Elementary.\n- **Управление состоянием**: Flutter Bloc, Cubit, Provider, Freezed.\n- **API и сеть**: REST, GraphQL, Dio, Retrofit, WebSocket.\n- **Базы данных**: PostgreSQL, Conduit (Aqueduct).\n- **Инструменты**: Git, Melos, WebView, Telegram Web App.\n- **Языки**: Английский (C2), Русский (родной), Азербайджанский (B2)."
+        },
+        {
+            "id": "experience",
+            "title": "Опыт работы",
+            "icon": "assets/icons/workexperience.png",
+            "isLeveled": true,
+            "items": [
+                {
+                    "title": "Atom",
+                    "icon": "assets/img/atomlogo.png",
+                    "jobs": [
+                        {
+                            "date": "Июль 2023 — Декабрь 2024 (1 год 6 месяцев)",
+                            "position": "Senior Flutter Developer",
+                            "project": "Мобильное приложение для электромобиля",
+                            "description": "- Разработка мобильных приложений для электромобиля (от концепта до MVP).\n- Полный цикл создания 5 приложений: дизайн, реализация, тестирование.\n- Внедрение многомодульной архитектуры с Melos для оптимизации зависимостей.\n- Интеграция BLoC/Cubit, Freezed для управления состоянием и моделей данных.\n- Работа с REST API, WebSocket (Dio), кэширование, обработка ошибок.\n- Оптимизация взаимодействия с IoT через MTTP.\n- **Достижение**: Сокращение времени разработки за счет автоматизации.\n\n**Навыки**: Flutter, Dart, Git, OOP, Clean Architecture, RESTful API, WebView, MTTP."
+                        }
+                    ]
+                },
+                {
+                    "title": "Surf",
+                    "icon": "assets/img/surflight.jpeg",
+                    "jobs": [
+                        {
+                            "date": "Октябрь 2021 — Май 2023 (1 год 8 месяцев)",
+                            "position": "Middle Flutter Developer / Team Lead",
+                            "project": "Поддержка Legacy и новые проекты",
+                            "description": "- Поддержка и масштабирование legacy-проекта (~1 млн пользователей).\n- Миграция на Null Safety и Flutter 3 для повышения стабильности.\n- Внедрение Clean Architecture, SOLID, MWWM, Elementary.\n- Разработка антифрод-системы и безопасной аутентификации (JWT).\n- Запуск проекта с нуля до MVP.\n- Интеграция GraphQL, WebView с JavaScript, HtmlToDart.\n- Управление состоянием через Provider, Cubit, BLoC.\n\n**Навыки**: Flutter, Dart, Git, REST, GraphQL, MVVM, Material Design."
+                        }
+                    ]
+                },
+                {
+                    "title": "SaFariCo",
+                    "icon": "assets/img/safarico.png",
+                    "jobs": [
+                        {
+                            "date": "Сентябрь 2020 — Октябрь 2021 (1 год 2 месяца)",
+                            "position": "Full Stack Developer (Flutter + Backend)",
+                            "project": "Стартап-приложение",
+                            "description": "- Полный цикл разработки стартап-приложения (бэкенд + фронтенд).\n- Создание бэкенда с использованием PostgreSQL и Conduit (Aqueduct).\n- Реализация: OAuth 2.0, геолокация, календарь, мультиязычность, синхронизация данных.\n- Разработка админ-панели и оптимизация базы данных.\n\n**Навыки**: Flutter, Dart, PostgreSQL, Conduit."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "education",
+            "title": "Образование и сертификаты",
+            "icon": "assets/icons/education.png",
+            "content": "🎓 **Азербайджанская Государственная Нефтяная Академия (АГНА)**\nФакультет бурения нефтяных и газовых скважин (2002–2006)\n\n📜 **AndroidATC – Flutter Certified Developer** (Август 2021)\n- Сертификация пройдена с первой попытки."
+        },
+        {
+            "id": "additional",
+            "title": "Дополнительная информация",
+            "icon": "assets/icons/based.png",
+            "content": "🌍 **Языки**: Английский (C2), Русский (родной), Азербайджанский (B2).\n🇦🇿 **Гражданство**: Азербайджан.\n📍 **Локация**: Баку, Азербайджан.\n💻 **Готов к удаленной работе**."
+        }
+    ]
+}

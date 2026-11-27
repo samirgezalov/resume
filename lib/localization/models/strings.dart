@@ -14,9 +14,7 @@ enum Strings {
   awards('Awards'),
   basic('Basic'),
   bachelor('Bachelor\'s Degree'),
-  birthDate('Birth Date'),
   careerObjective('Career Objective'),
-  cell('Cell'),
   certificate('Certificate'),
   certificates('Certificates'),
   company('Company'),
@@ -25,12 +23,9 @@ enum Strings {
   customSection('Custom Section'),
   databases('Databases'),
   date('Date'),
-  degree('Degree'),
   description('Description'),
   duration('Duration'),
-  education('Education'),
   educationLevel('Education Level'),
-  email('Email'),
   errorSave('Error saving'),
   experience('Experience'),
   fluency('Fluency'),
@@ -54,8 +49,6 @@ enum Strings {
   linkedin('LinkedIn'),
   location('Location'),
   major('Major'),
-  marital('Marital Status'),
-  maritalStatus('Marital Status'),
   master('Master\'s Degree'),
   methodologies('Methodologies'),
   name('Name'),
@@ -63,7 +56,6 @@ enum Strings {
   nationality('Nationality'),
   operatingSystems('Operating Systems'),
   personal('Personal Information'),
-  phd('PhD'),
   phone('Phone'),
   portfolio('Portfolio'),
   position('Position'),
@@ -89,13 +81,29 @@ enum Strings {
   website('Website'),
   workExperience('Work Experience'),
   fullName('Full Name'),
-  myName('Samir Gezalov'),
-  myPosition('Senior Flutter Developer'),
-  myLocation('Baku, Azerbaijan');
+  status('Status'),
+  statusData('Available for work'),
+  selfEvaluation('Self Evaluation'),
+  hobby('Hobby'),
+  trainings('Trainings'),
+  development('Development'),
+  changeAppearance('Change Apperance'),
+  expandCollapseAll('Expand or Collapse all'),
+  saveAsImage('Save As Image'),
+  saveCV('Save CV'),
+  fileSaved('File was saved'),
+  ok('Ok'),
+  durationLabel('Duration:'),
+  updated('updated {date}');
 
 
   const Strings(this._def);
+
   static List<ExperienceRecord> get experienceRecords => _LocalizationStateNotifier()._experience;
+
+  /// Контактные данные
+  static ContactRecord get contactData => _LocalizationStateNotifier()._contactData;
+
   final String _def;
   static Map<Strings, String> _cache = {};
 

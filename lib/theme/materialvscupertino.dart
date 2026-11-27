@@ -3,10 +3,9 @@ import 'package:flutter/material.dart';
 
 class AdaptiveText extends StatelessWidget {
   final String text;
-  // final TextStyle? style;
-  final TextStyle style;
-  final double textScaleFactor;
-  const AdaptiveText(this.text, {Key key, this.style, this.textScaleFactor})
+  final TextStyle? style;
+  final double? textScaleFactor;
+  const AdaptiveText(this.text, {Key? key, this.style, this.textScaleFactor})
       : super(key: key);
 
   @override
@@ -15,8 +14,14 @@ class AdaptiveText extends StatelessWidget {
       return SelectableText(
         text,
         style: style,
-        textScaleFactor: textScaleFactor,
+        textScaler: textScaleFactor != null
+            ? TextScaler.linear(textScaleFactor!)
+            : TextScaler.noScaling,
       );
-    return Text(text, style: style, textScaleFactor: textScaleFactor);
+    return Text(text,
+        style: style,
+        textScaler: textScaleFactor != null
+            ? TextScaler.linear(textScaleFactor!)
+            : TextScaler.noScaling);
   }
 }
