@@ -10,17 +10,8 @@ class ExperienceWidget extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
-      child: ExpansionTile(
-        leading: SizedBox(
-          width: 24,
-          height: 24,
-          child: Icon(Icons.work),
-        ),
-        title: Text(
-          'Strings.workExperience()',
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
-        childrenPadding: const EdgeInsets.all(8.0),
+      child: Column(
+
         children: experiences
             .map((experience) => _buildExperienceItem(context, experience))
             .toList(),

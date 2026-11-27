@@ -28,62 +28,73 @@ class DataProvider with ChangeNotifier {
     _instance = this;
   }
 
-  
-
   void dataPopulate() {
     if (_items.isEmpty) {
       // Опыт работы должен быть первым
       _items = [
-        InformationParagraph(Image.asset(AppAssets.workExperience), AdaptiveText(Strings.workExperience()),
-            Container(
-              child: ExperienceWidget(),
-            )),
         InformationParagraph(
-            Image.asset(AppAssets.status), AdaptiveText(Strings.status()),
-            AdaptiveText(Strings.statusData())),
-        InformationParagraph(Image.asset(AppAssets.personalAssessment),
-            AdaptiveText(Strings.selfEvaluation()),
-            AdaptiveText(Strings.contactData.selfEvaluationData)),
-        InformationParagraph(
-            Image.asset(AppAssets.hobby), AdaptiveText(Strings.hobby()),
-            AdaptiveText(Strings.contactData.hobbiesData.join(', '))),
-        InformationParagraph(
-            Image.asset(AppAssets.skills), AdaptiveText(Strings.skills()),
-            AdaptiveText(Strings.contactData.skillsData.entries.map((entry) => '${entry.key}: ${entry.value.join(', ')}').join('\n'))),
-        InformationParagraph(
-            Image.asset(AppAssets.achievement), AdaptiveText(Strings.honors()),
-            AdaptiveText(Strings.contactData.honorsData.join(', '))),
-        InformationParagraph(
-            Image.asset(AppAssets.training), AdaptiveText(Strings.trainings()),
+            Image.asset(AppAssets.training),
+            AdaptiveText(Strings.trainings()),
             AdaptiveText(Strings.trainings()),
             isLeveled: true,
             list: [
-              InformationParagraph(
-                  Image.asset(AppAssets.dev),
-                  AdaptiveText(Strings.development()),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: Strings.contactData.trainings.map((training) {
-                      final (name, asset) = training;
-                      if (asset != null) {
-                        return Padding(
-                          padding: const EdgeInsets.only(top: 6.0),
-                          child: CertificateImage(
-                            imagePath: asset,
-                            title: name,
-                          ),
-                        );
-                      }
-                      return AdaptiveText(name);
-                    }).toList(),
-                  )
-              ),
+              Strings.experienceRecords
+                  .map(
+                      (experience) => _buildExperienceItem(experience))
+                  .toList()
             ]),
+        InformationParagraph(
+            Image.asset(AppAssets.workExperience),
+            AdaptiveText(Strings.workExperience()),
+            Container(
+              child: ExperienceWidget(),
+            )),
+        InformationParagraph(Image.asset(AppAssets.status),
+            AdaptiveText(Strings.status()), AdaptiveText(Strings.statusData())),
+        InformationParagraph(
+            Image.asset(AppAssets.personalAssessment),
+            AdaptiveText(Strings.selfEvaluation()),
+            AdaptiveText(Strings.contactData.selfEvaluationData)),
+        InformationParagraph(
+            Image.asset(AppAssets.hobby),
+            AdaptiveText(Strings.hobby()),
+            AdaptiveText(Strings.contactData.hobbiesData.join(', '))),
+        InformationParagraph(
+            Image.asset(AppAssets.skills),
+            AdaptiveText(Strings.skills()),
+            AdaptiveText(Strings.contactData.skillsData.entries
+                .map((entry) => '${entry.key}: ${entry.value.join(', ')}')
+                .join('\n'))),
+        InformationParagraph(
+            Image.asset(AppAssets.achievement),
+            AdaptiveText(Strings.honors()),
+            AdaptiveText(Strings.contactData.honorsData.join(', '))),
+        InformationParagraph(
+          Image.asset(AppAssets.training),
+          AdaptiveText(Strings.trainings()),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: Strings.contactData.trainings.map((training) {
+              final (name, asset) = training;
+              if (asset != null) {
+                return Padding(
+                  padding: const EdgeInsets.only(top: 6.0),
+                  child: CertificateImage(
+                    imagePath: asset,
+                    title: name,
+                  ),
+                );
+              }
+              return AdaptiveText(name);
+            }).toList(),
+          ),
+        ),
       ];
       _initialized = true;
       notifyListeners();
     }
   }
+
   void openOrCloseAll() {
     isExpanded = !isExpanded;
     _items.forEach((element) {
@@ -128,11 +139,13 @@ class DataProvider with ChangeNotifier {
 
   void openSubItem(int itemNumber, int subItemNumber) {
     if (_items[itemNumber].list != null)
-      _items[itemNumber].list![subItemNumber].isOpen = !_items[itemNumber].list![subItemNumber].isOpen;
+      _items[itemNumber].list![subItemNumber].isOpen =
+          !_items[itemNumber].list![subItemNumber].isOpen;
     notifyListeners();
   }
 
-  Widget workExperience(BuildContext context, String dates, String position, String asset, String data) {
+  Widget workExperience(BuildContext context, String dates, String position,
+      String asset, String data) {
     return Align(
       alignment: Alignment.topLeft,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -172,7 +185,8 @@ class InformationParagraph {
   bool isLeveled;
   List<InformationParagraph>? list;
 
-  InformationParagraph(this.image, this.information, this.data, {this.list, this.isLeveled = false});
+  InformationParagraph(this.image, this.information, this.data,
+      {this.list, this.isLeveled = false});
 // set isOpen(bool isOpen) {
 //   _isOpen = isOpen;
 //   // notifyListeners();
@@ -183,7 +197,9 @@ class InformationParagraph {
 // }
 }
 
-Widget certificateOnTouchAlert(BuildContext context, String certificateName, Image image, {String? url}) {
+Widget certificateOnTouchAlert(
+    BuildContext context, String certificateName, Image image,
+    {String? url}) {
   return TextButton(
     onPressed: () {
       showDialog<void>(
@@ -199,7 +215,9 @@ Widget certificateOnTouchAlert(BuildContext context, String certificateName, Ima
                 child: AdaptiveText(certificateName)),
             content: Stack(children: [
               Center(child: CircularProgressIndicator()),
-              Center(child: SingleChildScrollView(child: InteractiveViewer(child: image))),
+              Center(
+                  child: SingleChildScrollView(
+                      child: InteractiveViewer(child: image))),
             ]),
             actions: <Widget>[
               TextButton(
@@ -214,5 +232,80 @@ Widget certificateOnTouchAlert(BuildContext context, String certificateName, Ima
       );
     },
     child: AdaptiveText(certificateName),
+  );
+}
+
+InformationParagraph _buildExperienceItem( ExperienceRecord experience) {
+  return InformationParagraph(
+    Image.asset(experience.iconAsset ?? AppAssets.workExperience),
+    AdaptiveText(experience.company),
+    Padding(
+      padding: const EdgeInsets.only(top: 16.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.work, size: 20),
+              SizedBox(width: 8),
+              Text(
+                experience.position,
+                style: TextStyle(fontStyle: FontStyle.italic),
+              ),
+            ],
+          ),
+          SizedBox(height: 4),
+          Row(
+            children: [
+              Icon(Icons.date_range, size: 20),
+              SizedBox(width: 8),
+              Text(experience.period),
+              if (experience.duration.isNotEmpty) ...[
+                SizedBox(width: 16),
+                Text('(${Strings.duration()}: ${experience.duration})'),
+              ],
+            ],
+          ),
+          SizedBox(height: 8),
+          if (experience.responsibilities.isNotEmpty) ...[
+            Text(
+              Strings.responsibilities(),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 4),
+            ...experience.responsibilities.map((responsibility) => Padding(
+                  padding: const EdgeInsets.only(left: 16.0, top: 2.0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('• ', style: TextStyle(fontWeight: FontWeight.bold)),
+                      Expanded(child: Text(responsibility)),
+                    ],
+                  ),
+                )),
+            SizedBox(height: 8),
+          ],
+          if (experience.skills.isNotEmpty) ...[
+            Text(
+              Strings.skills(),
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 4),
+            Wrap(
+              spacing: 8.0,
+              runSpacing: 4.0,
+              children: experience.skills
+                  .map((skill) => Chip(
+                        label: Text(skill),
+                        backgroundColor: Theme.of(context)
+                            .primaryColor
+                            .withValues(alpha: 0.1),
+                      ))
+                  .toList(),
+            ),
+          ],
+        ],
+      ),
+    ),
   );
 }
