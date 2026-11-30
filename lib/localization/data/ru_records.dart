@@ -12,6 +12,7 @@ selfEvaluationData:
 'Старший Флаттер-разработчик с более чем пятилетним коммерческим опытом. Проектирую надёжные кроссплатформенные приложения, нативные интеграции, модульную архитектуру на миксинах и локализацию без привязки к контексту. Ценю своё и чужое время, умею работать как в команде, так и самостоятельно.',
 hobbiesData: ['Философия', 'Игры', 'Саморазвитие'],
 honorsData: ['Сертифицированный разработчик Flutter'],
+preferredWorkFormat: 'Готов к удалённой работе',
 skillsData: {
   'Флаттер и Дарт': [
     'Кроссплатформенная разработка',
@@ -63,11 +64,10 @@ skillsData: {
     'Азербайджанский (B2)',
   ],
 },
-preferredWorkFormat: 'Готов к удалённой работе',
 trainings: [
-  ('Сертифицированный разработчик приложений Flutter (ID: ATCW10000205)','assets/certificates/flutterdev.png'),
-  ('Разработка Android — с нуля до профессионала. Полный курс','assets/certificates/android.jpg'),
-  ('Java для начинающих: с нуля до сертификата Oracle','assets/certificates/java.jpg'),
+  ('Сертифицированный разработчик приложений Flutter (ID: ATCW10000205)',AppAssets.flutterdev),
+  ('Разработка Android — с нуля до профессионала. Полный курс',AppAssets.android),
+  ('Java для начинающих: с нуля до сертификата Oracle',AppAssets.java),
   ('Flutter & Dart — Полное руководство',null),
   ('STEPit Academy — Java / JavaScript / HTML / CSS / JQuery / MS SQL / нативная разработка Android', null),
 ],

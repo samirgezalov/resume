@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:resume/localization/localization.dart';
 
 class ExperienceWidget extends StatelessWidget {
@@ -11,7 +11,6 @@ class ExperienceWidget extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
       child: Column(
-
         children: experiences
             .map((experience) => _buildExperienceItem(context, experience))
             .toList(),

@@ -28,7 +28,7 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
     // Logger.debug('Localization Service Initialization started');
     try {
       await _setRuntimeUILanguage(langCode: langCode);
-    } on Exception catch (e) {
+    } on Exception catch (_) {
       // Logger.error('Error loading translations:', error: e);
       await _loadFallback();
     }
@@ -76,8 +76,8 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
       value = ++_changeCounter;
       
       // Обновляем данные в DataProvider при смене языка
-      if (DataProvider.instance.isInitialized) {
-        DataProvider.instance.refreshData();
+      if (DataProvider.instance?.isInitialized == true) {
+        DataProvider.instance!.refreshData();
       }
     } on Exception catch (e) {
       // Logger.error('Error setting language:', error: e);

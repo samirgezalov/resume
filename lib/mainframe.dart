@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'assets/app_assets.dart';
 import 'localization/localization.dart';
 
 
@@ -22,7 +23,7 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
                         // title: const Text('AlertDialog Title'),
                         content: SingleChildScrollView(
                           child: InteractiveViewer(
-                            child: Image.asset('assets/img/sam.png'),
+                            child: Image.asset(AppAssets.photo_mini),
                           ),
                         ),
                         actions: <Widget>[
@@ -37,13 +38,13 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
                     },
                   );
                 },
-                child: Image.asset('assets/img/sam.png'))),
+                child: Image.asset(AppAssets.photo_micro))),
         textMain(context, Strings.contactData.myName),
         textMain(context, Strings.contactData.myPosition),
         Divider(),
         rowIconAndData(
             context,
-            Image.asset('assets/icons/cell.png'),
+            Image.asset(AppAssets.cell),
             TextButton(
                 onPressed: () {
                   launchUrl(Uri.parse('tel:${Strings.contactData.phone}'));
@@ -51,7 +52,7 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
                 child: textMain(context, Strings.contactData.phone))),
         rowIconAndData(
           context,
-          Image.asset('assets/icons/email.png'),
+          Image.asset(AppAssets.email),
           TextButton(
             onPressed: () {
               launchUrl(Uri.parse('mailto:${Strings.contactData.email}'));
@@ -61,7 +62,7 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
         ),
         rowIconAndData(
           context,
-          Image.asset('assets/icons/linkedin.png'),
+          Image.asset(AppAssets.linkedin),
           TextButton(
             onPressed: () => _openExternalUrl(Strings.contactData.linkedin),
             child: textMain(context, Strings.contactData.linkedin),
@@ -69,7 +70,7 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
         ),
         rowIconAndData(
           context,
-          Image.asset('assets/icons/github.png'),
+          Image.asset(AppAssets.github),
           TextButton(
             onPressed: () => _openExternalUrl(Strings.contactData.github),
             child: textMain(context, Strings.contactData.github),
@@ -77,7 +78,7 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
         ),
         rowIconAndData(
           context,
-          Image.asset('assets/icons/telegram.png'),
+          Image.asset(AppAssets.telegram),
           TextButton(
             onPressed: () => _openTelegram(Strings.contactData.telegram),
             child: textMain(context, Strings.contactData.telegram),
@@ -85,22 +86,30 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
         ),
         rowIconAndData(
           context,
-          Image.asset('assets/icons/backlink.png'),
+          Image.asset(AppAssets.backlink),
           TextButton(
             onPressed: () => _openExternalUrl(Strings.contactData.thisResume),
             child: textMain(context, Strings.contactData.thisResume),
           ),
         ),
-        rowIconAndData(context, Image.asset('assets/icons/based.png'),
+        rowIconAndData(context, Image.asset(AppAssets.based),
             textMain(context, Strings.contactData.myLocation)),
-        rowIconAndData(context, Image.asset('assets/icons/born.png'),
+        rowIconAndData(context, Image.asset(AppAssets.born),
             textMain(context, Strings.contactData.birthDate)),
-        rowIconAndData(context, Image.asset('assets/icons/marrital.png'),
+        rowIconAndData(context, Image.asset(AppAssets.marrital),
             textMain(context, Strings.contactData.maritalStatus)),
-        rowIconAndData(context, Image.asset('assets/icons/education.png'),
+        rowIconAndData(context, Image.asset(AppAssets.education),
             textMain(context, Strings.contactData.degree)),
-        rowIconAndData(context, Image.asset('assets/icons/academy.png'),
+          rowIconAndData(context, Image.asset(AppAssets.academy),
             textMain(context, Strings.contactData.education)),
+        rowIconAndData(context, Image.asset(AppAssets.hobby),
+            textMain(context, Strings.contactData.hobbiesData.join(', '))),
+        rowIconAndData(context, Image.asset(AppAssets.personalAssessment),
+            textMain(context, Strings.contactData.selfEvaluationData)),
+        rowIconAndData(context, Image.asset(AppAssets.preferredWorkFormat),
+            textMain(context, Strings.contactData.preferredWorkFormat)),
+        rowIconAndData(context, Image.asset(AppAssets.status),
+            textMain(context, Strings.statusData())),
         Divider(),
       ],
     ));

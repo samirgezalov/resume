@@ -42,4 +42,35 @@ class AppAssets {
   // Fonts
   static const String robotoRegular = 'assets/fonts/Roboto-Regular.ttf';
   static const String robotoBold = 'assets/fonts/Roboto-Bold.ttf';
+
+// Profile photo
+static const String sam = 'assets/img/sam.png';
+
+  static const String linkedin = 'assets/icons/linkedin.png';
+
+  static const String email = 'assets/icons/email.png';
+
+  static const String github = 'assets/icons/github.png';
+
+  static const String telegram = 'assets/icons/telegram.png';
+
+  static const String backlink = 'assets/icons/backlink.png';
+
+  static const String based = 'assets/icons/based.png';
+
+  static const String born = 'assets/icons/born.png';
+
+  static const String marrital = 'assets/icons/marrital.png';
+
+  static const String education = 'assets/icons/education.png';
+
+  static const String academy = 'assets/icons/academy.png';
+
+  static const String cell = 'assets/icons/cell.png';
+  static const String preferredWorkFormat = 'assets/icons/work_format.png';
+  static const String selfAssessment = 'assets/icons/self-assessment.png';
+  static const String timeZone = 'assets/icons/world.png';
+
+  static const String photo_micro = 'assets/img/sam_micro.jpg';
+  static const String photo_mini = 'assets/img/sam_mini.jpg';
 }
