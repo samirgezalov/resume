@@ -1,10 +1,10 @@
-import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:resume/myhomepage.dart';
 import 'package:resume/theme/theme.dart';
 import 'package:resume/data.dart';
 
+import 'app_state_variables.dart';
 import 'localization/localization.dart';
 
 void main() {
@@ -20,21 +20,21 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-        create: (_) => DataProvider(),
-        child: AdaptiveTheme(
-          light: lightThemeDefault,
-          dark: darkThemeDefault,
-          initial: AdaptiveThemeMode.dark,
-          builder: (theme, darkTheme) => MaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: Strings.resume(),
-            theme: theme,
-            darkTheme: darkTheme,
-            home: MyHomePage(),
-            localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          ),
-        ),
-    );
+    return ValueListenableBuilder<ThemeMode>(
+        valueListenable: themeModeNotifier,
+        builder: (context, mode, _) {
+          return ChangeNotifierProvider(
+            create: (_) => DataProvider(),
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              title: Strings.resume(),
+              theme: lightThemeDefault,
+              darkTheme: darkThemeDefault,
+              themeMode: mode,
+              home: SelectionArea(child: MyHomePage()),
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            ),
+          );
+        });
   }
 }

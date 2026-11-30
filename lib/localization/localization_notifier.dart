@@ -15,10 +15,8 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
   /// Текущий выбранный язык
   String? _selectedLanguage;
 
-  /// Текущие контактные данные
-  ContactRecord _contactData = _contactDataEn;
-
-  List<ExperienceRecord>  _experience = _experienceEn;
+  /// Текущие  данные
+  ResumeRecord _resumeRecord = resumeRecordRu;
 
   /// Загрузка и инициализация переводов
   /// [langCode] - код языка для начальной установки
@@ -46,20 +44,16 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
       // Load experience data based on language
       switch (code) {
         case 'en':
-          _experience = _experienceEn;
-          _contactData = _contactDataEn;
+          _resumeRecord = resumeRecordRu;
           break;
         case 'ru':
-          _experience = _experienceRU;
-          _contactData = _contactDataRU;
+          _resumeRecord = resumeRecordRu;
           break;
         case 'az':
-          _experience = _experienceAZ;
-          _contactData = _contactDataAZ;
+          _resumeRecord = resumeRecordRu;
           break;
         default:
-          _experience = _experienceEn;
-          _contactData = _contactDataEn;
+          _resumeRecord = resumeRecordRu;
           break;
       }
       
@@ -117,5 +111,5 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
   String? get selectedLanguage => _selectedLanguage;
 
   /// Геттер для контактных данных
-  ContactRecord get contactData => _contactData;
+  ContactsRecord get contactData => defaultContacts();
 }

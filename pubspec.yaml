@@ -21,7 +21,6 @@ environment:
   sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
-  adaptive_theme: ^3.8.0
   cupertino_icons: ^2.0.0
   flutter:
     sdk: flutter

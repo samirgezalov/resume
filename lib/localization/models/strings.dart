@@ -99,10 +99,10 @@ enum Strings {
 
   const Strings(this._def);
 
-  static List<ExperienceRecord> get experienceRecords => _LocalizationStateNotifier()._experience;
 
   /// Контактные данные
-  static ContactRecord get contactData => _LocalizationStateNotifier()._contactData;
+  static ResumeRecord get contactData => _LocalizationStateNotifier()._resumeRecord;
+
 
   final String _def;
   static Map<Strings, String> _cache = {};

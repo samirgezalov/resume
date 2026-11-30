@@ -42,32 +42,28 @@ class DataProvider extends ChangeNotifier {
   /// Does not call [notifyListeners()] by default when called from [initializeItems]
   /// to avoid rebuilding during widget build phase. Use [notify: true] for other callers.
   void dataPopulate(BuildContext context, {bool notify = true}) {
+    final skillsData = Strings.contactData.skills;
     if (_items.isEmpty) {
       _items = [
         InformationParagraph(
         image: Image.asset(AppAssets.personalAssessment),
         information: AdaptiveText(Strings.selfEvaluation()),
-        data: AdaptiveText(Strings.contactData.selfEvaluationData),
+        data: AdaptiveText(Strings.contactData.profile.welcomingLetter),
       ),
         InformationParagraph(
           image: Image.asset(AppAssets.workExperience),
           information: AdaptiveText(Strings.workExperience()),
           data: AdaptiveText(Strings.workExperience()),
           isLeveled: true,
-          list: Strings.experienceRecords
+          list: Strings.contactData.experience
               .map((experience) => buildExperienceItem(context, experience))
               .toList(),
         ),
-        // InformationParagraph(
-        //   image: Image.asset(AppAssets.hobby),
-        //   information: AdaptiveText(Strings.hobby()),
-        //   data: AdaptiveText(Strings.contactData.hobbiesData.join(', ')),
-        // ),
         InformationParagraph(
           image: Image.asset(AppAssets.skills),
           information: AdaptiveText(Strings.skills()),
           data: AdaptiveText(
-            Strings.contactData.skillsData.entries
+            skillsData.skillsData.entries
                 .map((entry) => '${entry.key}: ${entry.value.join(', ')}')
                 .join('\n'),
           ),
@@ -75,14 +71,14 @@ class DataProvider extends ChangeNotifier {
         InformationParagraph(
           image: Image.asset(AppAssets.achievement),
           information: AdaptiveText(Strings.honors()),
-          data: AdaptiveText(Strings.contactData.honorsData.join(', ')),
+          data: AdaptiveText(skillsData.honorsData.join(', ')),
         ),
         InformationParagraph(
           image: Image.asset(AppAssets.training),
           information: AdaptiveText(Strings.trainings()),
           data: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: Strings.contactData.trainings.map((training) {
+            children: skillsData.trainings.map((training) {
               final (name, asset) = training;
               if (asset != null) {
                 return Padding(

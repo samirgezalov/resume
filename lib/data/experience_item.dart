@@ -3,6 +3,7 @@ import 'package:resume/assets/app_assets.dart';
 import 'package:resume/theme/materialvscupertino.dart';
 import 'package:resume/localization/localization.dart';
 
+import '../src/data/models/data_models.dart';
 import 'information_paragraph.dart';
 
 /// Builds an [InformationParagraph] for a single work [experience].

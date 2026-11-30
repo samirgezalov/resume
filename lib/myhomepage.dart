@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:fab_circular_menu_plus/fab_circular_menu_plus.dart';
 import 'package:file_saver/file_saver.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
+import 'package:resume/app_state_variables.dart';
 import 'package:resume/mainframe.dart';
 import 'package:resume/secondaryframe.dart';
 import 'package:resume/theme/materialvscupertino.dart';
@@ -78,7 +78,7 @@ class _MyHomePageState extends State<MyHomePage>
             // Here we take the value from the MyHomePage object that was created by
             // the App.build method, and use it to set our appbar title.
             title: Text(
-              '${Strings.resume()}: ${Strings.contactData.myName}',
+              '${Strings.resume()}: ${Strings.contactData.profile.myName}',
             ),
           ),
           body: SingleChildScrollView(
@@ -101,72 +101,71 @@ class _MyHomePageState extends State<MyHomePage>
             ),
           ),
           floatingActionButton: FabCircularMenuPlus(
-        fabOpenIcon: Icon(Icons.menu, color: Colors.white),
-        fabCloseIcon: Icon(Icons.close, color: Colors.white),
-        fabColor: Theme.of(context).primaryColor,
-        ringColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
-        children: <Widget>[
-            Tooltip(
-              message: 'Change Language',
-              child: IconButton(
-                  icon: Icon(Icons.language),
-                  onPressed: () {
-                    _showLanguageDialog(context);
-                  }),
-            ),
-            Tooltip(
-              message: Strings.changeAppearance(),
-              child: IconButton(
-                  icon: Icon(Icons.style),
-                  onPressed: () {
-                    AdaptiveTheme.of(context).toggleThemeMode();
-                  }),
-            ),
-            Tooltip(
-              message: Strings.expandCollapseAll(),
-              child: IconButton(
-                  icon: Icon(Provider.of<DataProvider>(context).isExpanded
-                      ? Icons.expand_more_rounded
-                      : Icons.expand_less),
-                  onPressed: () {
-                    // setState(() {
-                    Provider.of<DataProvider>(context, listen: false)
-                        .openOrCloseAll();
-                    // });
-                  }),
-              // child: AnimatedSwitcher(child:),
-            ),
-            Tooltip(
-              message: Strings.saveAsImage(),
-              child: IconButton(
-                icon: RotationTransition(
-                    turns: _animationController,
-                    alignment: Alignment.center,
-                    child: Icon(Icons.camera)),
-                onPressed: () {
-                  screenshotController
-                      .capture(delay: Duration(milliseconds: 10))
-                      .then((capturedImage) async {
-                    ShowCapturedWidget(context, capturedImage);
-                  }).catchError((onError) {
-                    print(onError);
-                  });
-                },
-              ),
-            ),
-            // IconButton(
-            //   icon: Icon(Icons.camera_alt_rounded),
-            //   onPressed: () {
-            //     screenshotController
-            //         .captureFromWidget(safeArea)
-            //         .then((capturedImage) async {
-            //       ShowCapturedWidget(context, capturedImage);
-            //     }).catchError((onError) {
-            //       print(onError);
-            //     });
-            //   },
-            // )
-          ])
+              fabOpenIcon: Icon(Icons.menu, color: Colors.white),
+              fabCloseIcon: Icon(Icons.close, color: Colors.white),
+              fabColor: Theme.of(context).primaryColor,
+              ringColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
+              children: <Widget>[
+                Tooltip(
+                  message: 'Change Language',
+                  child: IconButton(
+                      icon: Icon(Icons.language),
+                      onPressed: () {
+                        _showLanguageDialog(context);
+                      }),
+                ),
+                Tooltip(
+                  message: Strings.changeAppearance(),
+                  child: IconButton(
+                    icon: Icon(Icons.style),
+                    onPressed: toggleTheme,
+                  ),
+                ),
+                Tooltip(
+                  message: Strings.expandCollapseAll(),
+                  child: IconButton(
+                      icon: Icon(Provider.of<DataProvider>(context).isExpanded
+                          ? Icons.expand_more_rounded
+                          : Icons.expand_less),
+                      onPressed: () {
+                        // setState(() {
+                        Provider.of<DataProvider>(context, listen: false)
+                            .openOrCloseAll();
+                        // });
+                      }),
+                  // child: AnimatedSwitcher(child:),
+                ),
+                Tooltip(
+                  message: Strings.saveAsImage(),
+                  child: IconButton(
+                    icon: RotationTransition(
+                        turns: _animationController,
+                        alignment: Alignment.center,
+                        child: Icon(Icons.camera)),
+                    onPressed: () {
+                      screenshotController
+                          .capture(delay: Duration(milliseconds: 10))
+                          .then((capturedImage) async {
+                        showCapturedWidget(context, capturedImage);
+                      }).catchError((onError) {
+                        print(onError);
+                      });
+                    },
+                  ),
+                ),
+                // IconButton(
+                //   icon: Icon(Icons.camera_alt_rounded),
+                //   onPressed: () {
+                //     screenshotController
+                //         .captureFromWidget(safeArea)
+                //         .then((capturedImage) async {
+                //       ShowCapturedWidget(context, capturedImage);
+                //     }).catchError((onError) {
+                //       print(onError);
+                //     });
+                //   },
+                // )
+              ])
           // This trailing comma makes auto-formatting nicer for build methods.
           ),
     );
@@ -216,7 +215,7 @@ class _MyHomePageState extends State<MyHomePage>
   }
 }
 
-Future<dynamic> ShowCapturedWidget(
+Future<dynamic> showCapturedWidget(
     BuildContext context, Uint8List? capturedImage) {
   return showDialog(
     useSafeArea: false,
@@ -240,17 +239,17 @@ Future<dynamic> ShowCapturedWidget(
   );
 }
 
-
 _saved(BuildContext context, Uint8List? image) async {
   if (!kIsWeb) {
     if (Platform.isIOS || Platform.isAndroid) {
       bool status = await Permission.storage.isGranted;
 
       if (!status) await Permission.storage.request();
-
     }
-  }       await FileSaver.instance.saveFile(
-      name: '${Strings.resume} ${Strings.contactData.myName}'.replaceAll(RegExp(r'\s+'), ''),
+  }
+  await FileSaver.instance.saveFile(
+      name: '${Strings.resume} ${Strings.contactData.profile.myName}'
+          .replaceAll(RegExp(r'\s+'), ''),
       bytes: image!,
       fileExtension: "png",
       mimeType: MimeType.png);

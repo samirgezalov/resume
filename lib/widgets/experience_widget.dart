@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:resume/localization/localization.dart';
 
+import '../src/data/models/data_models.dart';
+
 class ExperienceWidget extends StatelessWidget {
   const ExperienceWidget({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final experiences = Strings.experienceRecords;
+    final experiences = Strings.contactData.experience;
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
