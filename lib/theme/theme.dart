@@ -23,14 +23,11 @@ ThemeData originalThemeD = ThemeData.dark().copyWith(
       onSurface: AppColors.darkOnSurface,
     ));
 
-// CustomTheme currentTheme = CustomTheme();
-//
-// class CustomTheme with ChangeNotifier {
-//   static bool _isDarkTheme = true;
-//   ThemeMode get currentTheme => _isDarkTheme ? ThemeMode.dark : ThemeMode.light;
-//
-//   void toggleTheme() {
-//     _isDarkTheme = !_isDarkTheme;
-//     notifyListeners();
-//   }
-// }
+final ValueNotifier<ThemeMode> themeModeNotifier =
+ValueNotifier<ThemeMode>(ThemeMode.system);
+void toggleTheme() {
+  themeModeNotifier.value =
+  themeModeNotifier.value == ThemeMode.dark
+      ? ThemeMode.light
+      : ThemeMode.dark;
+}

@@ -4,6 +4,7 @@ class AppAssets {
   static const String status = 'assets/icons/status.png';
   static const String personalAssessment = 'assets/icons/personalassesment.png';
   static const String hobby = 'assets/icons/hobby.png';
+  static const String language = 'assets/icons/language.png';
   static const String skills = 'assets/icons/skills.png';
   static const String drillingSoftware = 'assets/icons/drillingsoftware.png';
   static const String achievement = 'assets/icons/achievement.png';

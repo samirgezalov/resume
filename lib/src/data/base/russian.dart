@@ -19,7 +19,7 @@ const ProfileInfoRecord _profileInfoDataRU = (
   degree: 'Бакалавр (Бурение нефтяных и газовых скважин)',
   education:
       'Азербайджанская Государственная Нефтяная Академия (АГНА) 2002-2006',
-  selfEvaluationData: 'Temper Positive and Optimistic, Cheerful, Honest and trustworthy, Willing to help others, Responsible, With a strong team spirit and strong ability to work, NonPro Skills Good PC management knowledge, good overall IT knowledge',
+  selfEvaluationData: 'позитивный, жизнерадостный, честный, надёжный, отзывчивый, ответственный, командный, работоспособный.',
   welcomingLetter:
       'Старший Флаттер-разработчик с более чем пятилетним коммерческим опытом. Проектирую надёжные кроссплатформенные приложения, нативные интеграции, модульную архитектуру на миксинах и локализацию без привязки к контексту. Ценю своё и чужое время, умею работать как в команде, так и самостоятельно.',
   hobbiesData: ['Философия', 'Игры', 'Саморазвитие'],

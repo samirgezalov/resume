@@ -4,6 +4,7 @@ import 'package:resume/theme/materialvscupertino.dart';
 import 'package:resume/localization/localization.dart';
 
 import '../src/data/models/data_models.dart';
+import '../src/representation/widgets/chip_widget.dart';
 import 'information_paragraph.dart';
 
 /// Builds an [InformationParagraph] for a single work [experience].
@@ -70,18 +71,7 @@ InformationParagraph buildExperienceItem(
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
-            Wrap(
-              spacing: 8.0,
-              runSpacing: 4.0,
-              children: experience.skills
-                  .map((skill) => Chip(
-                        label: Text(skill),
-                        backgroundColor: Theme.of(context)
-                            .primaryColor
-                            .withValues(alpha: 0.1),
-                      ))
-                  .toList(),
-            ),
+            ChipWidget(items: experience.skills),
           ],
         ],
       ),

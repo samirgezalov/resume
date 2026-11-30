@@ -4,6 +4,7 @@ import 'package:resume/localization/localization.dart';
 import 'package:resume/theme/materialvscupertino.dart';
 
 
+import '../src/representation/widgets/chip_widget.dart';
 import 'certificate_dialog.dart';
 import 'experience_item.dart';
 import 'information_paragraph.dart';
@@ -62,10 +63,14 @@ class DataProvider extends ChangeNotifier {
         InformationParagraph(
           image: Image.asset(AppAssets.skills),
           information: AdaptiveText(Strings.skills()),
-          data: AdaptiveText(
-            skillsData.skillsData.entries
-                .map((entry) => '${entry.key}: ${entry.value.join(', ')}')
-                .join('\n'),
+          data: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final entry in skillsData.skillsData.entries) ...[
+                AdaptiveText(entry.key),
+                ChipWidget(items: entry.value),
+              ],
+            ],
           ),
         ),
         InformationParagraph(
