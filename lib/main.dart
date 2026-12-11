@@ -30,7 +30,11 @@ class _MyAppState extends State<MyApp> {
               theme: lightThemeDefault,
               darkTheme: darkThemeDefault,
               themeMode: mode,
-              home: SelectionArea(child: MyHomePage()),
+              home: SelectionArea(child: LocaleBuilderWrapper(
+                builder: (context) {
+                  return MyHomePage();
+                }
+              )),
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
               supportedLocales: const [
                 Locale('en'),

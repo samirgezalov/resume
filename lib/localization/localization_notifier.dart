@@ -44,16 +44,16 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
       // Load experience data based on language
       switch (code) {
         case 'en':
-          _resumeRecord = resumeRecordRu;
+          _resumeRecord = resumeRecordEn;
           break;
         case 'ru':
           _resumeRecord = resumeRecordRu;
           break;
         case 'az':
-          _resumeRecord = resumeRecordRu;
+          _resumeRecord = resumeRecordAz;
           break;
         default:
-          _resumeRecord = resumeRecordRu;
+          _resumeRecord = resumeRecordEn;
           break;
       }
       

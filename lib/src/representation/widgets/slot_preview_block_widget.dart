@@ -1,144 +1,16 @@
-part of 'myhomepage.dart';
 
-class _ChipsWrap extends StatelessWidget {
-  const _ChipsWrap({required this.items});
 
-  final List<String> items;
 
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final filtered =
-    items.map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
-    if (filtered.isEmpty) return const SizedBox.shrink();
 
-    return Wrap(
-      spacing: 8,
-      runSpacing: 6,
-      children: [
-        for (final item in filtered)
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 4,
-            ),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.secondaryContainer,
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              item,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSecondaryContainer,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-}
 
-class _ResumeSchemePreviewBody extends StatelessWidget {
-  const _ResumeSchemePreviewBody({required this.scheme});
+import 'package:material_ui/material_ui.dart';
 
-  final ResumeLayoutScheme scheme;
+import '../../data/models/data_models.dart';
+import '../../data/structure_builder/schema_models.dart';
+import 'chips_wrap_widget.dart';
 
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final avatarAsset = scheme.avatarFullAsset.isNotEmpty
-        ? scheme.avatarFullAsset
-        : scheme.avatarPreviewAsset;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            if (avatarAsset.isNotEmpty) ...[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.asset(
-                  avatarAsset,
-                  width: 84,
-                  height: 84,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                ),
-              ),
-              const SizedBox(width: 16),
-            ],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(scheme.fullName, style: textTheme.headlineMedium),
-                  const SizedBox(height: 4),
-                  Text(scheme.position, style: textTheme.titleMedium),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const Divider(height: 24),
-        if (scheme.leftColumn.isNotEmpty || scheme.rightColumn.isNotEmpty)
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final slot in scheme.leftColumn)
-                      _SlotPreviewBlock(slot: slot, isCompact: true),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 24),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final slot in scheme.rightColumn)
-                      _SlotPreviewBlock(slot: slot, isCompact: true),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        for (final section in scheme.sections) ...[
-          const Divider(height: 24),
-          if (section.title != null && section.title!.isNotEmpty) ...[
-            Row(
-              children: [
-                if (section.icon != null && section.icon!.isNotEmpty) ...[
-                  Image.asset(
-                    section.icon!,
-                    width: 20,
-                    height: 20,
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                  ),
-                  const SizedBox(width: 8),
-                ],
-                Expanded(
-                  child: Text(section.title!, style: textTheme.titleLarge),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-          ],
-          _SlotPreviewBlock(slot: section, isCompact: false),
-        ],
-      ],
-    );
-  }
-}
-
-class _SlotPreviewBlock extends StatelessWidget {
-  const _SlotPreviewBlock({
+class SlotPreviewBlock extends StatelessWidget {
+  const SlotPreviewBlock({
     required this.slot,
     required this.isCompact,
   });
@@ -182,7 +54,7 @@ class _SlotPreviewBlock extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (leadingIcon != null) leadingIcon,
-            Expanded(child: _ChipsWrap(items: slot.items!)),
+            Expanded(child: ChipsWrap(items: slot.items!)),
           ],
         ),
       );
@@ -205,7 +77,7 @@ class _SlotPreviewBlock extends StatelessWidget {
                   ),
                 ),
               ),
-              _ChipsWrap(items: entry.value),
+              ChipsWrap(items: entry.value),
               const SizedBox(height: 6),
             ],
           ],
@@ -274,7 +146,7 @@ class _SlotPreviewBlock extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      _ChipsWrap(items: exp.skills),
+                      ChipsWrap(items: exp.skills),
                     ],
                   ),
                 ),

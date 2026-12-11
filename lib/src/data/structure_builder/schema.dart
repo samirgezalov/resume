@@ -53,7 +53,7 @@ ResumeLayoutScheme buildResumeLayoutScheme() {
       ),
       ResumeSlot(
         icon: AppAssets.status,
-        text: Strings.statusData(),
+        text: profile.availabilityStatus,
       ),
     ],
     rightColumn: [

@@ -86,7 +86,6 @@ enum Strings {
   workExperience('Work Experience'),
   fullName('Full Name'),
   status('Status'),
-  statusData('Available for work'),
   selfEvaluation('Self Evaluation'),
   hobby('Hobby'),
   trainings('Trainings'),
