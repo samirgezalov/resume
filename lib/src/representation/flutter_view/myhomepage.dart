@@ -7,14 +7,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'package:resume/app_state_variables.dart';
-import 'package:resume/mainframe.dart';
-import 'package:resume/secondaryframe.dart';
+import 'package:resume/src/representation/flutter_view/mainframe.dart';
+import 'package:resume/src/representation/flutter_view/secondaryframe.dart';
 import 'package:resume/theme/materialvscupertino.dart';
 import 'package:resume/theme/theme.dart';
 import 'package:screenshot/screenshot.dart';
 
-import 'data.dart';
-import 'localization/localization.dart';
+import '../../../data.dart';
+import '../../../localization/localization.dart';
 
 class MyHomePage extends StatefulWidget {
   MyHomePage({Key? key}) : super(key: key);
@@ -108,7 +108,7 @@ class _MyHomePageState extends State<MyHomePage>
               ringColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
               children: <Widget>[
                 Tooltip(
-                  message: 'Change Language',
+                  message: Strings.languageChange(),
                   child: IconButton(
                       icon: Icon(Icons.language),
                       onPressed: () {
@@ -173,6 +173,7 @@ class _MyHomePageState extends State<MyHomePage>
     return safeArea;
   }
 
+  //TODO: refactor
   void _showLanguageDialog(BuildContext context) {
     showDialog(
       context: context,

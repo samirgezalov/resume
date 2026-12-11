@@ -80,7 +80,6 @@ ContactsRecord contacts,
 ProfileInfoRecord profile,
 SkillRecord skills,
 List<ExperienceRecord> experience,
-// List<WildcardRecord> wildcards,
 });
 
 /// Удобные геттеры для быстрого создания LinkedText из String.
@@ -90,4 +89,47 @@ extension StringToLinkedText on String {
   LinkedText get asEmail => (data: this, type: LinkType.email);
   LinkedText get asPhone => (data: this, type: LinkType.phone);
   LinkedText get asTelegram => (data: this, type: LinkType.telegram);
+}
+
+
+/// Содержимое секции — не завязано на конкретное имя секции.
+typedef SectionContent = ({
+String? text,
+Map<String, List<String>>? groups,
+List<ExperienceRecord>? items,
+List<(String title, String? assetPath)>? attachments,
+});
+
+/// Универсальный блок документа без лишнего `id`.
+typedef DocumentBlock = ({
+String title,
+String? iconAsset,
+SectionContent content,
+});
+
+/// Общая форма входной секции из данных/локализаций.
+typedef RawSectionRecord = ({
+String title,
+String? iconAsset,
+String? text,
+Map<String, List<String>>? groups,
+List<ExperienceRecord>? items,
+List<(String title, String? assetPath)>? attachments,
+});
+
+extension DocumentSchemaMapper on Iterable<RawSectionRecord> {
+  List<DocumentBlock> toDocumentBlocks() {
+    return map(
+          (section) => (
+      title: section.title,
+      iconAsset: section.iconAsset,
+      content: (
+      text: section.text,
+      groups: section.groups,
+      items: section.items,
+      attachments: section.attachments,
+      ),
+      ),
+    ).toList();
+  }
 }

@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:resume/src/data/base/common.dart';
+import 'package:resume/src/representation/widgets/asset_viewer_dialog.dart';
 import 'package:resume/src/representation/widgets/chip_widget.dart';
 import 'package:resume/src/representation/widgets/single_line_info_widget.dart';
 
-import 'assets/app_assets.dart';
-import 'localization/localization.dart';
+import '../../../assets/app_assets.dart';
+import '../../../localization/localization.dart';
 
 class Mainframe extends StatelessWidget with LanguagesMixin {
   Mainframe({super.key});
@@ -19,7 +20,7 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
         SizedBox(
           height: MediaQuery.of(context).size.height * 0.2,
           child: GestureDetector(
-            onTap: () => _showAvatarDialog(context),
+            onTap: () => assetViewerDialog(context, image:Image.asset(AppAssets.photo_mini)),
             child: Image.asset(AppAssets.photo_micro),
           ),
         ),
@@ -114,28 +115,6 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
         ),
         const Divider(),
       ],
-    );
-  }
-
-  void _showAvatarDialog(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      barrierDismissible: true,
-      builder: (BuildContext dialogContext) {
-        return AlertDialog(
-          content: SingleChildScrollView(
-            child: InteractiveViewer(
-              child: Image.asset(AppAssets.photo_mini),
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              child: const Text('Ok'),
-              onPressed: () => Navigator.of(dialogContext).pop(),
-            ),
-          ],
-        );
-      },
     );
   }
 }

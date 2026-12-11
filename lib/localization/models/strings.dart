@@ -94,7 +94,8 @@ enum Strings {
   fileSaved('File was saved'),
   ok('Ok'),
   durationLabel('Duration:'),
-  updated('updated {date}');
+  updated('updated {date}'),
+  languageChange('Change Language');
 
 
   const Strings(this._def);
@@ -159,4 +160,5 @@ enum Strings {
 
     return text;
   }
+
 }

@@ -42,13 +42,6 @@ class _CertificateImageState extends State<CertificateImage> {
                 ),
                 child: Image.asset(widget.imagePath, fit: BoxFit.contain),
               ),
-              const SizedBox(height: 16),
-              TextButton(
-                child: Text(Strings.ok()),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              ),
             ],
           ),
         );

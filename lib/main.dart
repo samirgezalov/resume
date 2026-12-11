@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:resume/myhomepage.dart';
+import 'package:resume/src/representation/flutter_view/myhomepage.dart';
 import 'package:resume/theme/theme.dart';
 import 'package:resume/data.dart';
 

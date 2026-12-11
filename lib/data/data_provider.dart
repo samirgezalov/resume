@@ -5,7 +5,7 @@ import 'package:resume/theme/materialvscupertino.dart';
 
 
 import '../src/representation/widgets/chip_widget.dart';
-import 'certificate_dialog.dart';
+import '../src/representation/widgets/certificate_dialog.dart';
 import 'experience_item.dart';
 import 'information_paragraph.dart';
 
@@ -88,8 +88,7 @@ class DataProvider extends ChangeNotifier {
               if (asset != null) {
                 return Padding(
                   padding: const EdgeInsets.only(top: 6.0),
-                  child: certificateOnTouchAlert(
-                    context: context,
+                  child: CertificateButtonWidget(
                     certificateName: name,
                     image: Image.asset(asset),
                   ),

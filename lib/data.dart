@@ -7,5 +7,5 @@ library resume.data;
 export 'data/data_provider.dart';
 export 'data/information_paragraph.dart';
 export 'data/experience_item.dart';
-export 'data/certificate_dialog.dart';
+export 'src/representation/widgets/certificate_dialog.dart';
 export 'data/work_experience_item.dart';
