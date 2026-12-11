@@ -32,6 +32,11 @@ class _MyAppState extends State<MyApp> {
               themeMode: mode,
               home: SelectionArea(child: MyHomePage()),
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
+              supportedLocales: const [
+                Locale('en'),
+                Locale('ru'),
+                Locale('az'),
+              ],
             ),
           );
         });
