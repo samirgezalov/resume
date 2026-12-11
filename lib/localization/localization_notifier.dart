@@ -16,7 +16,7 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
   String? _selectedLanguage;
 
   /// Текущие  данные
-  ResumeRecord _resumeRecord = resumeRecordRu;
+  ResumeRecord _resumeRecord = resumeRecordEn;
 
   /// Загрузка и инициализация переводов
   /// [langCode] - код языка для начальной установки
