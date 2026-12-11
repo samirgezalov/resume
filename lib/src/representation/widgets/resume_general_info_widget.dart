@@ -5,15 +5,14 @@ import 'package:resume/src/representation/widgets/chip_widget.dart';
 import 'package:resume/src/representation/widgets/single_line_info_widget.dart';
 
 import '../../../localization/localization.dart';
-import '../../data/structure_builder/schema.dart';
-import '../../data/structure_builder/schema_models.dart';
+import '../../data/structure_builder/scheme.dart';
+import '../../data/structure_builder/scheme_models.dart';
 
 class ResumeGeneralInfoWidget extends StatelessWidget with LanguagesMixin {
   ResumeGeneralInfoWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final scheme = buildResumeLayoutScheme();
 
     return Column(
       children: [

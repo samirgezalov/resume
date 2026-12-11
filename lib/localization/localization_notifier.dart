@@ -68,7 +68,7 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
 
       // Уведомляем слушателей о смене языка
       value = ++_changeCounter;
-      
+      updateScheme();
       // Обновляем данные в DataProvider при смене языка
       if (ExpandablePanelsProvider.instance?.isInitialized == true) {
         ExpandablePanelsProvider.instance!.refreshData();

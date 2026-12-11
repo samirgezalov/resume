@@ -8,7 +8,7 @@ import 'package:screenshot/screenshot.dart';
 import '../../../data.dart';
 import '../../../services/capture_widget_helper.dart';
 import '../../../theme/theme.dart';
-import '../../data/structure_builder/schema.dart';
+import '../../data/structure_builder/scheme.dart';
 import '../docx_view/docx_view.dart';
 import '../docx_view/download/download_bytes_web.dart';
 
@@ -156,7 +156,6 @@ class _CircularMenuWidgetState extends State<CircularMenuWidget>
 
     setState(() => _isGeneratingDocx = true);
     try {
-      final scheme = buildResumeLayoutScheme();
       final bytes = await buildResumeDocxBytes(scheme);
       final fileName = scheme.fullName.trim().isNotEmpty
           ? 'CV_${scheme.fullName.trim().replaceAll(RegExp(r'\s+'), '_')}.docx'

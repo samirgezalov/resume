@@ -24,7 +24,7 @@ ThemeData originalThemeD = ThemeData.dark().copyWith(
     ));
 
 final ValueNotifier<ThemeMode> themeModeNotifier =
-ValueNotifier<ThemeMode>(ThemeMode.system);
+ValueNotifier<ThemeMode>(ThemeMode.dark);
 void toggleTheme() {
   themeModeNotifier.value =
   themeModeNotifier.value == ThemeMode.dark

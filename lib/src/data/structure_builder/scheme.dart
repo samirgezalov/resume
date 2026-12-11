@@ -1,13 +1,16 @@
-import 'package:resume/src/data/structure_builder/schema_models.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:resume/src/data/structure_builder/scheme_models.dart';
 
 import '../../../assets/app_assets.dart';
 import '../../../localization/localization.dart';
 import '../base/common.dart';
-import '../models/data_models.dart';
 
+final ValueNotifier<ResumeLayoutScheme> _schemeNotifier = ValueNotifier(_buildResumeLayoutScheme());
 
+ResumeLayoutScheme get scheme => _schemeNotifier.value;
+void updateScheme() => _schemeNotifier.value = _buildResumeLayoutScheme();
 /// Собирает полную схему резюме из текущих локализованных данных [Strings].
-ResumeLayoutScheme buildResumeLayoutScheme() {
+ResumeLayoutScheme _buildResumeLayoutScheme() {
   final data = Strings.contactData;
   final contacts = data.contacts;
   final profile = data.profile;

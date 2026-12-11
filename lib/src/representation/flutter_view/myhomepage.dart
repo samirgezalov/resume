@@ -53,18 +53,21 @@ class _MyHomePageState extends State<MyHomePage>
             '${Strings.resume()}: ${Strings.contactData.profile.myName}',
           ),
         ),
-        body: SingleChildScrollView(
-          child: Screenshot(
-            controller: screenshotController,
-            child: Container(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    ResumeGeneralInfoWidget(),
-                    ExpansionPanelsViewWidget(),
-                  ],
+        body: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SingleChildScrollView(
+            child: Screenshot(
+              controller: screenshotController,
+              child: Container(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      ResumeGeneralInfoWidget(),
+                      ExpansionPanelsViewWidget(),
+                    ],
+                  ),
                 ),
               ),
             ),

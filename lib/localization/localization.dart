@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:resume/src/data/base/russian.dart';
+import 'package:resume/src/data/structure_builder/scheme.dart';
 
 import '../assets/app_assets.dart';
 import '../src/data/base/az.dart';

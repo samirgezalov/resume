@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:resume/src/representation/widgets/slot_preview_block_widget.dart';
 
-import '../../data/structure_builder/schema_models.dart';
+import '../../data/structure_builder/scheme_models.dart';
 
 class ResumeSchemePreviewBody extends StatelessWidget {
   const ResumeSchemePreviewBody({required this.scheme});

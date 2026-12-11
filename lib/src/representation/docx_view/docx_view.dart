@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:resume/src/data/base/common.dart';
 
 import '../../data/models/data_models.dart';
-import '../../data/structure_builder/schema_models.dart';
+import '../../data/structure_builder/scheme_models.dart';
 
 class _DocxLayoutMetrics {
   static const double avatarSize = 84;

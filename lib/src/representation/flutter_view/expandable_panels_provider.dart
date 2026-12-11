@@ -1,9 +1,10 @@
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:resume/theme/materialvscupertino.dart';
 
 import '../../../assets/app_assets.dart';
-import '../../data/structure_builder/schema.dart';
-import '../../data/structure_builder/schema_models.dart';
+import '../../data/structure_builder/scheme.dart';
+import '../../data/structure_builder/scheme_models.dart';
 import '../widgets/certificate_dialog.dart';
 import '../widgets/chip_widget.dart';
 import '../widgets/experience_item.dart';
@@ -33,7 +34,7 @@ class ExpandablePanelsProvider extends ChangeNotifier {
   bool isExpanded = true;
   List<InformationParagraph> _items = [];
   bool _initialized = false;
-  ResumeLayoutScheme _layout = buildResumeLayoutScheme();
+  ResumeLayoutScheme _layout = scheme;
 
   bool get isInitialized => _initialized;
 
@@ -47,7 +48,7 @@ class ExpandablePanelsProvider extends ChangeNotifier {
   /// to avoid rebuilding during widget build phase. Use [notify: true] for other callers.
   void dataPopulate(BuildContext context, {bool notify = true}) {
     if (_items.isEmpty) {
-      _layout = buildResumeLayoutScheme();
+      _layout = scheme;
       _items = [
         for (final section in _layout.sections)
           _buildSectionParagraph(context, section),
@@ -149,7 +150,12 @@ class ExpandablePanelsProvider extends ChangeNotifier {
     if (!_initialized) {
       dataPopulate(context, notify: false);
       _initialized = true;
-      notifyListeners();
+      // Уведомление слушателей перенесено за пределы текущего кадра, иначе
+      // notifyListeners() → markNeedsBuild() срабатывает во время фазы build
+      // виджета и порождает ошибку "setState() or markNeedsBuild() called during build".
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        notifyListeners();
+      });
     }
   }
 
@@ -157,13 +163,13 @@ class ExpandablePanelsProvider extends ChangeNotifier {
   void refreshData() {
     _initialized = false;
     _items.clear();
-    _layout = buildResumeLayoutScheme();
+    _layout = scheme;
     notifyListeners();
   }
 
   // TODO: удалить если не требуется отдельный вызов без сброса _items
   void refreshLayoutOnly() {
-    _layout = buildResumeLayoutScheme();
+    _layout = scheme;
     notifyListeners();
   }
 
