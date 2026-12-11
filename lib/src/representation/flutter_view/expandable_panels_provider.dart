@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:resume/localization/localization.dart';
 import 'package:resume/theme/materialvscupertino.dart';
 
 import '../../../assets/app_assets.dart';

@@ -8,8 +8,8 @@ import '../../../localization/localization.dart';
 import '../../data/structure_builder/schema.dart';
 import '../../data/structure_builder/schema_models.dart';
 
-class Mainframe extends StatelessWidget with LanguagesMixin {
-  Mainframe({super.key});
+class ResumeGeneralInfoWidget extends StatelessWidget with LanguagesMixin {
+  ResumeGeneralInfoWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -2,14 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:resume/data.dart';
 
-class ExpansionPanelFrame extends StatefulWidget {
-  const ExpansionPanelFrame({Key? key}) : super(key: key);
+class ExpansionPanelsViewWidget extends StatefulWidget {
+  const ExpansionPanelsViewWidget({Key? key}) : super(key: key);
 
   @override
-  _ExpansionPanelFrameState createState() => _ExpansionPanelFrameState();
+  _ExpansionPanelsViewWidgetState createState() => _ExpansionPanelsViewWidgetState();
 }
 
-class _ExpansionPanelFrameState extends State<ExpansionPanelFrame> {
+class _ExpansionPanelsViewWidgetState extends State<ExpansionPanelsViewWidget> {
 
 
   ExpansionPanel myExpansionPanel(

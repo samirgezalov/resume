@@ -8,8 +8,6 @@ import 'package:resume/src/data/base/common.dart';
 import '../../data/models/data_models.dart';
 import '../../data/structure_builder/schema_models.dart';
 
-/// Приведённые размеры (в pt) для нормирования картинок в документе,
-/// чтобы они вписывались в сетку и не вылезали в исходном разрешении.
 class _DocxLayoutMetrics {
   static const double avatarSize = 84;
   static const double columnIconSize = 14;
@@ -19,7 +17,6 @@ class _DocxLayoutMetrics {
   static const double attachmentMaxHeight = 120;
 }
 
-/// Нормирует размеры в заданных пределах с сохранением пропорций.
 ({double width, double height}) _fitBounds({
   required double sourceW,
   required double sourceH,
@@ -80,12 +77,31 @@ _loadNormalizedImage(
   }
 }
 
-/// Напрямую мапит единую схему [ResumeLayoutScheme] в байты .docx
-/// без промежуточных моделей, используя таблицы, иконки и картинки из AppAssets.
+List<DocxInline> _buildChipRuns(
+    List<String> items, {
+      List<DocxInline> prefix = const [],
+    }) {
+  final filtered =
+  items.map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+  if (filtered.isEmpty) return [];
+
+  final runs = <DocxInline>[...prefix];
+  for (var i = 0; i < filtered.length; i++) {
+    if (i > 0) runs.add(DocxText('  '));
+    // TODO: подставь свой цвет/стиль чипа вместо дефолтного оформления
+    runs.add(
+      DocxText(
+        ' ${filtered[i]} ',
+        fontWeight: DocxFontWeight.bold,
+      ),
+    );
+  }
+  return runs;
+}
+
 Future<Uint8List> buildResumeDocxBytes(ResumeLayoutScheme scheme) async {
   final builder = DocxDocumentBuilder();
 
-  // 1. Шапка: аватар (приведённый размер) + имя и позиция в двухколоночной таблице
   final avatarPath = scheme.avatarFullAsset.isNotEmpty
       ? scheme.avatarFullAsset
       : scheme.avatarPreviewAsset;
@@ -124,10 +140,10 @@ Future<Uint8List> buildResumeDocxBytes(ResumeLayoutScheme scheme) async {
     ),
     DocxParagraph(
       children: [
+        // TODO: при необходимости вынести цвет вторичного текста в тему/конфиг
         DocxText(
           scheme.position,
           fontSize: 13,
-          color: DocxColor('4A5568'),
         ),
       ],
     ),
@@ -155,7 +171,6 @@ Future<Uint8List> buildResumeDocxBytes(ResumeLayoutScheme scheme) async {
     ),
   );
 
-  // 2. Две колонки (leftColumn и rightColumn) в одной таблице сетки
   if (scheme.leftColumn.isNotEmpty || scheme.rightColumn.isNotEmpty) {
     final leftBlocks = await _buildColumnBlocks(scheme.leftColumn);
     final rightBlocks = await _buildColumnBlocks(scheme.rightColumn);
@@ -189,7 +204,6 @@ Future<Uint8List> buildResumeDocxBytes(ResumeLayoutScheme scheme) async {
     );
   }
 
-  // 3. Основные секции резюме
   for (final section in scheme.sections) {
     final sectionBlocks = await _buildSectionBlocks(section);
     for (final block in sectionBlocks) {
@@ -284,7 +298,6 @@ Future<List<DocxBlock>> _buildSlotBlocks(
     ];
   }
 
-  // Ссылка / контакт
   if (slot.link != null) {
     blocks.add(
       DocxParagraph(
@@ -296,42 +309,48 @@ Future<List<DocxBlock>> _buildSlotBlocks(
     return blocks;
   }
 
-  // Чипы (например, языки) — оформляем как отдельные выделенные теги в строке
   if (slot.asChips && slot.items != null && slot.items!.isNotEmpty) {
-    final chipRuns = <DocxInline>[];
-    for (var i = 0; i < slot.items!.length; i++) {
-      if (i > 0) chipRuns.add(DocxText('   '));
-      chipRuns.add(
-        DocxText(
-          '${slot.items![i]}',
-          fontWeight: DocxFontWeight.bold,
-          themeColor: 'EDF2F7',
+    final chipRuns = _buildChipRuns(
+      slot.items!,
+      prefix: slotIcon != null
+          ? [
+        DocxInlineImage(
+          bytes: slotIcon.bytes,
+          extension: slotIcon.ext,
+          width: slotIcon.width,
+          height: slotIcon.height,
         ),
-      );
+        DocxText('  '),
+      ]
+          : const [],
+    );
+    if (chipRuns.isNotEmpty) {
+      blocks.add(DocxParagraph(children: chipRuns));
     }
-    blocks.add(DocxParagraph(children: withOptionalIcon(chipRuns)));
     return blocks;
   }
 
-  // Сгруппированные навыки (категория -> список)
+  // Сгруппированные блоки: название блока, затем его элементы как чипы
   if (slot.groups != null && slot.groups!.isNotEmpty) {
     for (final entry in slot.groups!.entries) {
       blocks.add(
         DocxParagraph(
           children: [
             DocxText(
-              '${entry.key}: ',
+              entry.key,
               fontWeight: DocxFontWeight.bold,
             ),
-            DocxText(entry.value.join(', ')),
           ],
         ),
       );
+      final groupChips = _buildChipRuns(entry.value);
+      if (groupChips.isNotEmpty) {
+        blocks.add(DocxParagraph(children: groupChips));
+      }
     }
     return blocks;
   }
 
-  // Опыт работы (ExperienceRecord)
   if (slot.experiences != null && slot.experiences!.isNotEmpty) {
     for (final exp in slot.experiences!) {
       blocks.addAll(await _buildExperienceBlocks(exp));
@@ -339,7 +358,6 @@ Future<List<DocxBlock>> _buildSlotBlocks(
     return blocks;
   }
 
-  // Сертификаты / тренинги с превью-картинками нормированного размера
   if (slot.attachments != null && slot.attachments!.isNotEmpty) {
     for (final (name, assetPath) in slot.attachments!) {
       blocks.add(
@@ -372,7 +390,6 @@ Future<List<DocxBlock>> _buildSlotBlocks(
     return blocks;
   }
 
-  // Обычный текст
   if (slot.text != null && slot.text!.isNotEmpty) {
     blocks.add(
       DocxParagraph(
@@ -425,10 +442,7 @@ Future<List<DocxBlock>> _buildExperienceBlocks(ExperienceRecord exp) async {
       : exp.period;
   if (periodLabel.trim().isNotEmpty) {
     headerRuns.add(
-      DocxText(
-        '  •  ${periodLabel.trim()}',
-        color: DocxColor('4A5568'),
-      ),
+      DocxText('  •  ${periodLabel.trim()}'),
     );
   }
 
@@ -451,11 +465,12 @@ Future<List<DocxBlock>> _buildExperienceBlocks(ExperienceRecord exp) async {
   }
 
   if (exp.skills.isNotEmpty) {
+    // TODO: вынести метку стека/технологий из локализации/модели вместо хардкода 'Стек:'
     blocks.add(
       DocxParagraph(
         children: [
           DocxText('  Стек: ', fontWeight: DocxFontWeight.bold),
-          DocxText(exp.skills.join(', ')),
+          ..._buildChipRuns(exp.skills),
         ],
       ),
     );

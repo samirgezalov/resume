@@ -5,6 +5,8 @@ extension ProfileStaticExtension on ProfileInfoRecord {
   String get birthDate => '20.09.1985';
 }
 
+const String updateDate = '13.12.26';
+
 /// Дефолтные контакты без локализации.
 ContactsRecord defaultContacts() =>
     (

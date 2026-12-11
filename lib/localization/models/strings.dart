@@ -1,6 +1,5 @@
 part of '../localization.dart';
 
-
 /// Diagnostic not neccesary for this file
 // ignore_for_file: public_member_api_docs
 
@@ -24,8 +23,12 @@ enum Strings {
   databases('Databases'),
   date('Date'),
   description('Description'),
+  document('Document'),
+  download('Download'),
+  downloaded('Downloaded'),
   duration('Duration'),
   educationLevel('Education Level'),
+  errorGenerating('Error Generating'),
   errorSave('Error saving'),
   experience('Experience'),
   fluency('Fluency'),
@@ -33,6 +36,7 @@ enum Strings {
   frameworks('Frameworks'),
   fullStack('Full Stack'),
   gender('Gender'),
+  generating('Gerenating'),
   github('GitHub'),
   highSchool('High School'),
   hobbies('Hobbies'),
@@ -97,13 +101,11 @@ enum Strings {
   updated('updated {date}'),
   languageChange('Change Language');
 
-
   const Strings(this._def);
 
-
   /// Контактные данные
-  static ResumeRecord get contactData => _LocalizationStateNotifier()._resumeRecord;
-
+  static ResumeRecord get contactData =>
+      _LocalizationStateNotifier()._resumeRecord;
 
   final String _def;
   static Map<Strings, String> _cache = {};
@@ -160,5 +162,4 @@ enum Strings {
 
     return text;
   }
-
 }
