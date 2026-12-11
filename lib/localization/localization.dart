@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:resume/src/data/base/russian.dart';
 
 import '../assets/app_assets.dart';
-import '../data/data_provider.dart';
+import '../src/representation/flutter_view/expandable_panels_provider.dart';
 import '../src/data/base/common.dart';
 import '../src/data/models/data_models.dart';
 

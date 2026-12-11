@@ -4,7 +4,6 @@ import 'package:resume/src/representation/flutter_view/myhomepage.dart';
 import 'package:resume/theme/theme.dart';
 import 'package:resume/data.dart';
 
-import 'app_state_variables.dart';
 import 'localization/localization.dart';
 
 void main() {
@@ -24,7 +23,7 @@ class _MyAppState extends State<MyApp> {
         valueListenable: themeModeNotifier,
         builder: (context, mode, _) {
           return ChangeNotifierProvider(
-            create: (_) => DataProvider(),
+            create: (_) => ExpandablePanelsProvider(),
             child: MaterialApp(
               debugShowCheckedModeBanner: false,
               title: Strings.resume(),

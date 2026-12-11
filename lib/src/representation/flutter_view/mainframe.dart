@@ -1,31 +1,34 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:resume/src/data/base/common.dart';
+import 'package:resume/assets/app_assets.dart';
 import 'package:resume/src/representation/widgets/asset_viewer_dialog.dart';
 import 'package:resume/src/representation/widgets/chip_widget.dart';
 import 'package:resume/src/representation/widgets/single_line_info_widget.dart';
 
-import '../../../assets/app_assets.dart';
 import '../../../localization/localization.dart';
+import '../../data/structure_builder/schema.dart';
+import '../../data/structure_builder/schema_models.dart';
 
 class Mainframe extends StatelessWidget with LanguagesMixin {
   Mainframe({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final contact = Strings.contactData.contacts;
-    final profile = Strings.contactData.profile;
+    final scheme = buildResumeLayoutScheme();
 
     return Column(
       children: [
         SizedBox(
           height: MediaQuery.of(context).size.height * 0.2,
           child: GestureDetector(
-            onTap: () => assetViewerDialog(context, image:Image.asset(AppAssets.photo_mini)),
-            child: Image.asset(AppAssets.photo_micro),
+            onTap: () => assetViewerDialog(
+              context,
+              image: Image.asset(scheme.avatarFullAsset),
+            ),
+            child: Image.asset(scheme.avatarPreviewAsset),
           ),
         ),
-        _HeaderTitle(text: profile.myName),
-        _HeaderTitle(text: profile.myPosition),
+        _HeaderTitle(text: scheme.fullName),
+        _HeaderTitle(text: scheme.position),
         const Divider(),
         // Expanded внутри Row обязателен, иначе две вложенные Column
         // не получают ограничений по ширине и ломают layout.
@@ -36,38 +39,7 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.cell),
-                    linkedText: contact.phone,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.email),
-                    linkedText: contact.email,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.linkedin),
-                    linkedText: contact.linkedin,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.github),
-                    linkedText: contact.github,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.telegram),
-                    linkedText: contact.telegram,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.backlink),
-                    linkedText: contact.thisResume,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.based),
-                    text: profile.myLocation,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.born),
-                    text: profile.birthDate,
-                  ),
+                  for (final slot in scheme.leftColumn) _buildSlot(slot),
                 ],
               ),
             ),
@@ -76,38 +48,7 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.marrital),
-                    text: profile.maritalStatus,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.education),
-                    text: profile.degree,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.academy),
-                    text: profile.education,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.language),
-                    child: ChipWidget(items: profile.spokenLanguages),
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.hobby),
-                    text: profile.hobbiesData.join(', '),
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.personalAssessment),
-                    text: profile.selfEvaluationData,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.preferredWorkFormat),
-                    text: profile.preferredWorkFormat,
-                  ),
-                  SingleLineInfoWidget(
-                    image: Image.asset(AppAssets.status),
-                    text: Strings.statusData(),
-                  ),
+                  for (final slot in scheme.rightColumn) _buildSlot(slot),
                 ],
               ),
             ),
@@ -115,6 +56,29 @@ class Mainframe extends StatelessWidget with LanguagesMixin {
         ),
         const Divider(),
       ],
+    );
+  }
+
+  Widget _buildSlot(ResumeSlot slot) {
+    final iconWidget = slot.icon != null ? Image.asset(slot.icon!) : Image.asset(AppAssets.status);
+
+    if (slot.link != null) {
+      return SingleLineInfoWidget(
+        image: iconWidget,
+        linkedText: slot.link,
+      );
+    }
+
+    if (slot.asChips && slot.items != null) {
+      return SingleLineInfoWidget(
+        image: iconWidget,
+        child: ChipWidget(items: slot.items!),
+      );
+    }
+
+    return SingleLineInfoWidget(
+      image: iconWidget,
+      text: slot.text,
     );
   }
 }

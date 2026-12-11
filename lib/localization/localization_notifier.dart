@@ -70,8 +70,8 @@ class _LocalizationStateNotifier extends ValueNotifier<int> {
       value = ++_changeCounter;
       
       // Обновляем данные в DataProvider при смене языка
-      if (DataProvider.instance?.isInitialized == true) {
-        DataProvider.instance!.refreshData();
+      if (ExpandablePanelsProvider.instance?.isInitialized == true) {
+        ExpandablePanelsProvider.instance!.refreshData();
       }
     } on Exception catch (e) {
       // Logger.error('Error setting language:', error: e);

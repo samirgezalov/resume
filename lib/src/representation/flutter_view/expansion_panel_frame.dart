@@ -2,14 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:resume/data.dart';
 
-class SecondaryFrame extends StatefulWidget {
-  const SecondaryFrame({Key? key}) : super(key: key);
+class ExpansionPanelFrame extends StatefulWidget {
+  const ExpansionPanelFrame({Key? key}) : super(key: key);
 
   @override
-  _SecondaryFrameState createState() => _SecondaryFrameState();
+  _ExpansionPanelFrameState createState() => _ExpansionPanelFrameState();
 }
 
-class _SecondaryFrameState extends State<SecondaryFrame> {
+class _ExpansionPanelFrameState extends State<ExpansionPanelFrame> {
 
 
   ExpansionPanel myExpansionPanel(
@@ -47,7 +47,7 @@ class _SecondaryFrameState extends State<SecondaryFrame> {
 
   @override
   Widget build(BuildContext context) {
-    final itemRef = Provider.of<DataProvider>(context);
+    final itemRef = Provider.of<ExpandablePanelsProvider>(context);
     itemRef.initializeItems(context);
     return Container(
       child: Column(
@@ -74,7 +74,7 @@ class _SecondaryFrameState extends State<SecondaryFrame> {
               e.list?.map((lowerItem) => myExpansionPanel(context, lowerItem)).toList() ??
               [],
           expansionCallback: (item, onEvent) {
-            Provider.of<DataProvider>(context, listen: false)
+            Provider.of<ExpandablePanelsProvider>(context, listen: false)
                 .openSubItem(i, item);
           },
         );

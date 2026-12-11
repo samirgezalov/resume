@@ -6,9 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-import 'package:resume/app_state_variables.dart';
 import 'package:resume/src/representation/flutter_view/mainframe.dart';
-import 'package:resume/src/representation/flutter_view/secondaryframe.dart';
+import 'package:resume/src/representation/flutter_view/expansion_panel_frame.dart';
 import 'package:resume/theme/materialvscupertino.dart';
 import 'package:resume/theme/theme.dart';
 import 'package:screenshot/screenshot.dart';
@@ -94,7 +93,7 @@ class _MyHomePageState extends State<MyHomePage>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Mainframe(),
-                      SecondaryFrame(),
+                      ExpansionPanelFrame(),
                     ],
                   ),
                 ),
@@ -125,12 +124,12 @@ class _MyHomePageState extends State<MyHomePage>
                 Tooltip(
                   message: Strings.expandCollapseAll(),
                   child: IconButton(
-                      icon: Icon(Provider.of<DataProvider>(context).isExpanded
+                      icon: Icon(Provider.of<ExpandablePanelsProvider>(context).isExpanded
                           ? Icons.expand_more_rounded
                           : Icons.expand_less),
                       onPressed: () {
                         // setState(() {
-                        Provider.of<DataProvider>(context, listen: false)
+                        Provider.of<ExpandablePanelsProvider>(context, listen: false)
                             .openOrCloseAll();
                         // });
                       }),

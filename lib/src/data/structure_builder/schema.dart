@@ -1,35 +1,121 @@
+import 'package:resume/src/data/structure_builder/schema_models.dart';
+
 import '../../../assets/app_assets.dart';
+import '../../../localization/localization.dart';
+import '../base/common.dart';
 import '../models/data_models.dart';
 
-class ResumeSlot {
-  const ResumeSlot({
-    this.icon,
-    this.title,
-    this.text,
-    this.link,
-    this.tags,
-    this.groups,
-    this.experiences,
-    this.attachments,
-  });
 
-  final String? icon;
-  final String? title;
-  final String? text;
-  final LinkedText? link;
-  final List<String>? tags;
-  final Map<String, List<String>>? groups;
-  final List<ExperienceRecord>? experiences;
-  final List<(String name, String? asset)>? attachments;
-}
+/// Собирает полную схему резюме из текущих локализованных данных [Strings].
+ResumeLayoutScheme buildResumeLayoutScheme() {
+  final data = Strings.contactData;
+  final contacts = data.contacts;
+  final profile = data.profile;
+  final skills = data.skills;
 
-List<ResumeSlot> buildResumeSlots(ResumeRecord data, {required String status}) {
-  return [
-    ResumeSlot(icon: AppAssets.cell, link: data.contacts.phone),
-    ResumeSlot(icon: AppAssets.email, link: data.contacts.email),
-    ResumeSlot(icon: AppAssets.marrital, text: data.profile.maritalStatus),
-    ResumeSlot(icon: AppAssets.language, tags: data.profile.spokenLanguages),
-    ResumeSlot(title: 'Опыт', icon: AppAssets.workExperience, experiences: data.experience),
-    ResumeSlot(title: 'Навыки', icon: AppAssets.skills, groups: data.skills.skillsData),
-  ];
+  return ResumeLayoutScheme(
+    avatarPreviewAsset: AppAssets.photo_micro,
+    avatarFullAsset: AppAssets.photo_mini,
+    fullName: profile.myName,
+    position: profile.myPosition,
+    leftColumn: [
+      ResumeSlot(
+        icon: AppAssets.cell,
+        link: contacts.phone,
+      ),
+      ResumeSlot(
+        icon: AppAssets.email,
+        link: contacts.email,
+      ),
+      ResumeSlot(
+        icon: AppAssets.linkedin,
+        link: contacts.linkedin,
+      ),
+      ResumeSlot(
+        icon: AppAssets.github,
+        link: contacts.github,
+      ),
+      ResumeSlot(
+        icon: AppAssets.telegram,
+        link: contacts.telegram,
+      ),
+      ResumeSlot(
+        icon: AppAssets.backlink,
+        link: contacts.thisResume,
+      ),
+      ResumeSlot(
+        icon: AppAssets.based,
+        text: profile.myLocation,
+      ),
+      ResumeSlot(
+        icon: AppAssets.born,
+        text: profile.birthDate,
+      ),
+      ResumeSlot(
+        icon: AppAssets.status,
+        text: Strings.statusData(),
+      ),
+    ],
+    rightColumn: [
+      ResumeSlot(
+        icon: AppAssets.marrital,
+        text: profile.maritalStatus,
+      ),
+      ResumeSlot(
+        icon: AppAssets.education,
+        text: profile.degree,
+      ),
+      ResumeSlot(
+        icon: AppAssets.academy,
+        text: profile.education,
+      ),
+      ResumeSlot(
+        icon: AppAssets.language,
+        items: profile.spokenLanguages,
+        asChips: true,
+      ),
+      ResumeSlot(
+        icon: AppAssets.hobby,
+        items: profile.hobbiesData,
+        asChips: false,
+      ),
+      ResumeSlot(
+        icon: AppAssets.personalAssessment,
+        text: profile.selfEvaluationData,
+      ),
+      ResumeSlot(
+        icon: AppAssets.preferredWorkFormat,
+        text: profile.preferredWorkFormat,
+      ),
+
+    ],
+    sections: [
+      ResumeSlot(
+        icon: AppAssets.personalAssessment,
+        title: Strings.selfEvaluation(),
+        text: profile.welcomingLetter,
+      ),
+      ResumeSlot(
+        icon: AppAssets.workExperience,
+        title: Strings.workExperience(),
+        experiences: data.experience,
+      ),
+      ResumeSlot(
+        icon: AppAssets.skills,
+        title: Strings.skills(),
+        groups: skills.skillsData,
+      ),
+      ResumeSlot(
+        icon: AppAssets.achievement,
+        title: Strings.honors(),
+        items: skills.honorsData,
+        asChips: false,
+      ),
+      ResumeSlot(
+        icon: AppAssets.training,
+        title: Strings.trainings(),
+        attachments: skills.trainings,
+      ),
+    ],
+  );
 }
