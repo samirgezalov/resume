@@ -54,10 +54,6 @@ ResumeLayoutScheme _buildResumeLayoutScheme() {
         icon: AppAssets.born,
         text: profile.birthDate,
       ),
-      ResumeSlot(
-        icon: AppAssets.status,
-        text: profile.availabilityStatus,
-      ),
     ],
     rightColumn: [
       ResumeSlot(
@@ -83,18 +79,22 @@ ResumeLayoutScheme _buildResumeLayoutScheme() {
         asChips: false,
       ),
       ResumeSlot(
-        icon: AppAssets.personalAssessment,
-        text: profile.selfEvaluationData,
-      ),
-      ResumeSlot(
         icon: AppAssets.preferredWorkFormat,
         text: profile.preferredWorkFormat,
       ),
-
+      ResumeSlot(
+        icon: AppAssets.status,
+        text: profile.availabilityStatus,
+      ),
     ],
     sections: [
       ResumeSlot(
         icon: AppAssets.personalAssessment,
+        title: Strings.softSkills(),
+        text: profile.selfEvaluationData,
+      ),
+      ResumeSlot(
+        icon: AppAssets.selfAssessment,
         title: Strings.selfEvaluation(),
         text: profile.welcomingLetter,
       ),

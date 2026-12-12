@@ -30,6 +30,7 @@ LinkedText github,
 LinkedText linkedin,
 LinkedText telegram,
 LinkedText thisResume,
+LinkedText habr,
 // List<WildcardRecord> wildcards,
 });
 

@@ -13,7 +13,8 @@ import '../docx_view/docx_view.dart';
 import '../docx_view/download/download_bytes_web.dart';
 
 class CircularMenuWidget extends StatefulWidget {
-  CircularMenuWidget({super.key});
+  CircularMenuWidget({super.key, required this.screenshotController,});
+  final ScreenshotController screenshotController;
 
   @override
   State<CircularMenuWidget> createState() => _CircularMenuWidgetState();
@@ -21,7 +22,6 @@ class CircularMenuWidget extends StatefulWidget {
 
 class _CircularMenuWidgetState extends State<CircularMenuWidget>
     with SingleTickerProviderStateMixin, LanguagesMixin {
-  ScreenshotController screenshotController = ScreenshotController();
   AnimationController? _animationController;
 
   @override
@@ -101,7 +101,7 @@ class _CircularMenuWidgetState extends State<CircularMenuWidget>
               child: const Icon(Icons.camera),
             ),
             onPressed: () {
-              screenshotController
+              widget.screenshotController
                   .capture(delay: const Duration(milliseconds: 10))
                   .then((capturedImage) async {
                 showCapturedWidget(context, capturedImage);

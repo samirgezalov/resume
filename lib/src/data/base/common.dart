@@ -16,4 +16,5 @@ ContactsRecord defaultContacts() =>
     linkedin: 'linkedin.com/in/samirgezalov'.asLink,
     telegram: '@itiSamiRacle113'.asTelegram,
     thisResume: 'https://samirgezalov.github.io/resume/'.asLink,
+    habr: 'https://samirgezalov.github.io/resume/'.asLink,
     );

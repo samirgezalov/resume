@@ -1,3 +1,4 @@
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:resume/assets/app_assets.dart';
 import 'package:resume/src/representation/widgets/asset_viewer_dialog.dart';
@@ -13,11 +14,17 @@ class ResumeGeneralInfoWidget extends StatelessWidget with LanguagesMixin {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final isLandscape = size.width >= size.height;
+    final slots = <ResumeSlot>[
+      ...scheme.leftColumn,
+      ...scheme.rightColumn,
+    ];
 
     return Column(
       children: [
         SizedBox(
-          height: MediaQuery.of(context).size.height * 0.2,
+          height: size.height * 0.2,
           child: GestureDetector(
             onTap: () => assetViewerDialog(
               context,
@@ -29,29 +36,14 @@ class ResumeGeneralInfoWidget extends StatelessWidget with LanguagesMixin {
         _HeaderTitle(text: scheme.fullName),
         _HeaderTitle(text: scheme.position),
         const Divider(),
-        // Expanded внутри Row обязателен, иначе две вложенные Column
-        // не получают ограничений по ширине и ломают layout.
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final slot in scheme.leftColumn) _buildSlot(slot),
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final slot in scheme.rightColumn) _buildSlot(slot),
-                ],
-              ),
-            ),
-          ],
+        MasonryGridView.count(
+          crossAxisCount: isLandscape ? 2 : 1,
+          mainAxisSpacing: 4,
+          crossAxisSpacing: 12,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: slots.length,
+          itemBuilder: (context, index) => _buildSlot(slots[index]),
         ),
         const Divider(),
       ],
@@ -59,7 +51,9 @@ class ResumeGeneralInfoWidget extends StatelessWidget with LanguagesMixin {
   }
 
   Widget _buildSlot(ResumeSlot slot) {
-    final iconWidget = slot.icon != null ? Image.asset(slot.icon!) : Image.asset(AppAssets.status);
+    final iconWidget = slot.icon != null
+        ? Image.asset(slot.icon!)
+        : Image.asset(AppAssets.status);
 
     if (slot.link != null) {
       return SingleLineInfoWidget(

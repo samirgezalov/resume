@@ -11,23 +11,28 @@ class ResumeSlot {
     this.title,
     String? text,
     this.link,
-    List<String>? items,
+    this.items,
     this.asChips = false,
     this.groups,
     this.experiences,
     this.attachments,
-  })  : items = asChips ? items : null,
-        text = text ?? (!asChips && items != null ? items.join(', ') : null);
+  }) : _text = text;
 
   final String? icon;
   final String? title;
-  final String? text;
+  final String? _text;
   final LinkedText? link;
   final List<String>? items;
   final bool asChips;
   final Map<String, List<String>>? groups;
   final List<ExperienceRecord>? experiences;
   final List<(String name, String? asset)>? attachments;
+
+  String? get text {
+    if (_text != null) return _text;
+    if (!asChips && items != null) return items!.join(', ');
+    return null;
+  }
 }
 
 /// Полная схема резюме: шапка с аватарами, две верхние колонки и секции.

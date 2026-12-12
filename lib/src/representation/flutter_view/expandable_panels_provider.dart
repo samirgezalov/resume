@@ -5,6 +5,7 @@ import 'package:resume/theme/materialvscupertino.dart';
 import '../../../assets/app_assets.dart';
 import '../../data/structure_builder/scheme.dart';
 import '../../data/structure_builder/scheme_models.dart';
+import '../widgets/asset_viewer_dialog.dart';
 import '../widgets/certificate_dialog.dart';
 import '../widgets/chip_widget.dart';
 import '../widgets/experience_item.dart';
@@ -65,7 +66,9 @@ class ExpandablePanelsProvider extends ChangeNotifier {
       ResumeSlot section,
       ) {
     final headerText = section.title ?? '';
-    final iconWidget = section.icon != null ? Image.asset(section.icon!) : Image.asset(AppAssets.status);
+    final iconWidget = section.icon != null
+        ? Image.asset(section.icon!)
+        : Image.asset(AppAssets.status);
 
     if (section.experiences != null) {
       return InformationParagraph(
@@ -80,15 +83,34 @@ class ExpandablePanelsProvider extends ChangeNotifier {
     }
 
     if (section.groups != null) {
+      final entries = section.groups!.entries.toList();
       return InformationParagraph(
         image: iconWidget,
         information: AdaptiveText(headerText),
         data: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (final entry in section.groups!.entries) ...[
-              AdaptiveText(entry.key),
-              ChipWidget(items: entry.value),
+            for (var i = 0; i < entries.length; i++) ...[
+              Padding(
+                padding: EdgeInsets.only(top: i == 0 ? 2 : 4, bottom: 6),
+                child: DefaultTextStyle.merge(
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                  child: AdaptiveText(entries[i].key),
+                ),
+              ),
+              ChipWidget(items: entries[i].value),
+              if (i < entries.length - 1)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 10),
+                  child: Divider(
+                    height: 1,
+                    thickness: 0.7,
+                    indent: 8,
+                    endIndent: 8,
+                  ),
+                ),
             ],
           ],
         ),
@@ -101,19 +123,10 @@ class ExpandablePanelsProvider extends ChangeNotifier {
         information: AdaptiveText(headerText),
         data: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: section.attachments!.map((training) {
-            final (name, asset) = training;
-            if (asset != null) {
-              return Padding(
-                padding: const EdgeInsets.only(top: 6.0),
-                child: CertificateButtonWidget(
-                  certificateName: name,
-                  image: Image.asset(asset),
-                ),
-              );
-            }
-            return AdaptiveText(name);
-          }).toList(),
+          children: [
+            for (final training in section.attachments!)
+              _buildAttachmentRow(context, training),
+          ],
         ),
       );
     }
@@ -126,10 +139,92 @@ class ExpandablePanelsProvider extends ChangeNotifier {
       );
     }
 
+    if (section.items != null) {
+      return InformationParagraph(
+        image: iconWidget,
+        information: AdaptiveText(headerText),
+        data: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final item in section.items!)
+              if (item.trim().isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: Text(
+                          '•',
+                          style:
+                          Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      Flexible(
+                        fit: FlexFit.loose,
+                        child: AdaptiveText(item),
+                      ),
+                    ],
+                  ),
+                ),
+          ],
+        ),
+      );
+    }
+
     return InformationParagraph(
       image: iconWidget,
       information: AdaptiveText(headerText),
       data: AdaptiveText(section.text ?? ''),
+    );
+  }
+
+  Widget _buildAttachmentRow(
+      BuildContext context,
+      (String, String?) training,
+      ) {
+    final (name, asset) = training;
+    final hasAsset = asset != null && asset.isNotEmpty;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Text(
+              '•',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          Flexible(
+            fit: FlexFit.loose,
+            child: AdaptiveText(name),
+          ),
+          if (hasAsset) ...[
+            const SizedBox(width: 8),
+            SizedBox(
+              width: 36,
+              height: 36,
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                icon: const Icon(Icons.image_outlined, size: 20),
+                onPressed: () => assetViewerDialog(
+                  context,
+                  image: Image.asset(asset),
+                  title: name,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 

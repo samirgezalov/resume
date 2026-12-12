@@ -73,7 +73,7 @@ class _MyHomePageState extends State<MyHomePage>
             ),
           ),
         ),
-        floatingActionButton: CircularMenuWidget(),
+        floatingActionButton: CircularMenuWidget(screenshotController: screenshotController,),
       ),
     );
   }

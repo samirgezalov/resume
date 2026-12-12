@@ -101,7 +101,6 @@ enum Strings {
   languageChange('Change Language');
 
   const Strings(this._def);
-
   /// Контактные данные
   static ResumeRecord get contactData =>
       _LocalizationStateNotifier()._resumeRecord;

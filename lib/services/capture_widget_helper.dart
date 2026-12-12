@@ -33,7 +33,7 @@ Future<dynamic> showCapturedWidget(
 
 _saved(BuildContext context, Uint8List? image) async {
   await FileSaver.instance.saveFile(
-    name: '${Strings.resume()} ${Strings.contactData.profile.myName}'
+    name: '${Strings.resume()} ${Strings.contactData.profile.myName} ${Strings.languageName()}'
         .replaceAll(RegExp(r'\s+'), ''),
     bytes: image!,
     fileExtension: 'png',
