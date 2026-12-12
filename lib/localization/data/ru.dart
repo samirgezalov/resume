@@ -74,6 +74,7 @@ String? _translateToRu(Strings s, {num? count}) => switch (s) {
       Strings.single => 'Холост/Не замужем',
       Strings.skills => 'Навыки',
       Strings.softSkills => 'Личные Качества',
+      Strings.stack => 'Стек',
       Strings.technicalSkills => 'Технические навыки',
       Strings.tools => 'Инструменты',
       Strings.title => 'Заголовок',

@@ -330,6 +330,33 @@ Future<List<DocxBlock>> _buildSlotBlocks(
     return blocks;
   }
 
+  // Обычный список пунктов (например, honorsData в секциях или hobbiesData в колонке)
+  if (slot.items != null && slot.items!.isNotEmpty) {
+    final filtered =
+    slot.items!.map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+    if (filtered.isNotEmpty) {
+      if (slotIcon != null && (slot.title == null || slot.title!.isEmpty)) {
+        blocks.add(
+          DocxParagraph(
+            children: withOptionalIcon([DocxText(filtered.join(', '))]),
+          ),
+        );
+      } else {
+        for (final item in filtered) {
+          blocks.add(
+            DocxParagraph(
+              children: [
+                DocxText('• ', fontWeight: DocxFontWeight.bold),
+                DocxText(item),
+              ],
+            ),
+          );
+        }
+      }
+    }
+    return blocks;
+  }
+
   // Сгруппированные блоки: название блока, затем его элементы как чипы
   if (slot.groups != null && slot.groups!.isNotEmpty) {
     for (final entry in slot.groups!.entries) {

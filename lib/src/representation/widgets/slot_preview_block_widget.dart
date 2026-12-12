@@ -5,6 +5,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../localization/localization.dart';
 import '../../data/models/data_models.dart';
 import '../../data/structure_builder/scheme_models.dart';
 import 'chips_wrap_widget.dart';
@@ -138,9 +139,8 @@ class SlotPreviewBlock extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // TODO: вынести метку стека/технологий из локализации/модели вместо хардкода 'Стек'
                       Text(
-                        'Стек',
+                        Strings.stack(),
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),

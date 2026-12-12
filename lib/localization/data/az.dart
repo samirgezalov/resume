@@ -74,6 +74,7 @@ String? _translateToAz(Strings s, {num? count}) => switch (s) {
       Strings.single => 'Subay/Belə',
       Strings.skills => 'Biliklər',
       Strings.softSkills => 'Yumşaq Bacarıqlar',
+      Strings.stack => 'Stek',
       Strings.technicalSkills => 'Texniki Bacarıqlar',
       Strings.tools => 'Alətlər',
       Strings.title => 'Başlıq',

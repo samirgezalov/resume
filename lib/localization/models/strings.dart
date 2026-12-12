@@ -78,6 +78,7 @@ enum Strings {
   single('Single'),
   skills('Skills'),
   softSkills('Soft Skills'),
+  stack('Stack'),
   technicalSkills('Technical Skills'),
   tools('Tools'),
   title('Title'),
